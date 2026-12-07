@@ -7,7 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Manage Courses - SkillHub</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/img/logo.svg">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <script src="${pageContext.request.contextPath}/js/app.js" defer></script>
 </head>
 <body>
 <c:set var="ctx" value="${pageContext.request.contextPath}"/>
@@ -89,7 +91,8 @@
                                         <div class="row-actions">
                                             <a class="btn btn-ghost" href="${ctx}/admin/courses?edit=${course.id}">Edit</a>
                                             <form action="${ctx}/admin/courses" method="post"
-                                                  onsubmit="return confirm('Delete this course? Its enrolments and attendance will also be removed.');">
+                                                  data-confirm-title="Delete course?" data-confirm-button="Delete"
+                                                  data-confirm="<c:out value='${course.name}'/> will be deleted together with its enrolments and attendance records.">
                                                 <input type="hidden" name="action" value="delete">
                                                 <input type="hidden" name="id" value="${course.id}">
                                                 <button class="btn btn-ghost-danger" type="submit">Delete</button>

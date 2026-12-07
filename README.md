@@ -20,6 +20,9 @@ You can sign in with either the username or the email.
 - **Student**: register, login, view courses with their trainer, enrol in a course, view own courses and attendance, logout
 - **Admin**: login, manage trainers and courses (create, view, edit, delete), view / remove students, mark attendance, see number of active sessions, logout
 
+- **UI**: confirmation dialogs before delete / remove / enrol / sign out, toast messages, closable error alerts,
+  show / hide password, and buttons that show a spinner while a form is sent (`js/app.js`, plain JavaScript)
+
 ## Run from IntelliJ (quick start)
 
 1. Open the project in IntelliJ and let Maven load the dependencies.
@@ -52,6 +55,7 @@ src/main/java/com/maleesha/skillhub
 src/main/webapp
 ├── index.jsp, login.jsp, register.jsp, error.jsp   (public pages)
 ├── css/style.css
+├── js/app.js                                       (dialogs, toasts, password toggle)
 └── WEB-INF
     ├── web.xml                                      (deployment descriptor)
     └── views  header.jsp, student-dashboard.jsp, courses.jsp,

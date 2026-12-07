@@ -280,16 +280,19 @@ h1, h2, h3 {
     letter-spacing: -0.02em;
 }
 
-.brand-mark {
-    display: grid;
-    place-items: center;
+.brand-logo {
     width: 32px;
     height: 32px;
-    border-radius: 9px;
-    background: linear-gradient(135deg, #6366f1, #4338ca);
-    color: #fff;
-    font-size: 15px;
-    box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.45);
+    filter: drop-shadow(0 4px 8px rgba(79, 70, 229, 0.35));
+}
+
+/* "Hub" part of the name in the brand colour */
+.brand-name span {
+    color: var(--primary);
+}
+
+.auth-side .brand-name span {
+    color: #a5b4fc;
 }
 
 /* hero */
@@ -897,4 +900,171 @@ td .badge + .badge { margin-left: 4px; }
 .btn:disabled {
     opacity: .5;
     cursor: not-allowed;
+}
+
+/* ===================== UI components (used by js/app.js) ===================== */
+
+.btn-danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+/* ---- confirmation dialog ---- */
+.modal {
+    width: min(400px, calc(100% - 32px));
+    padding: 28px 24px 22px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+    text-align: center;
+    box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.35);
+}
+
+.modal[open] {
+    animation: modal-in 0.18s ease-out;
+}
+
+.modal::backdrop {
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+}
+
+.modal-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.modal-icon-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.modal-icon-primary {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.modal-title {
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.modal-text {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+@keyframes modal-in {
+    from { transform: translateY(8px) scale(0.97); }
+    to   { transform: none; }
+}
+
+/* ---- toasts + dismissible alerts ---- */
+.toasts {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: calc(100% - 40px);
+}
+
+.toast {
+    min-width: 280px;
+    margin: 0;
+    border: 1px solid #a7f3d0;
+    box-shadow: var(--shadow-lg);
+    animation: toast-in 0.25s ease-out;
+}
+
+.alert-close {
+    margin-left: auto;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 18px;
+    line-height: 1;
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+.alert-close:hover {
+    opacity: 1;
+}
+
+.alert.is-hiding {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+@keyframes toast-in {
+    from { transform: translateX(16px); }
+    to   { transform: none; }
+}
+
+/* ---- show / hide password ---- */
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap .input {
+    padding-right: 64px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--primary);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    background: var(--primary-soft);
+}
+
+/* ---- loading button ---- */
+.btn.is-loading::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }

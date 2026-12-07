@@ -6,7 +6,7 @@
 <c:set var="user" value="${sessionScope.user}"/>
 
 <aside class="sidebar">
-    <a class="brand" href="${ctx}/"><span class="brand-mark">S</span>SkillHub</a>
+    <a class="brand" href="${ctx}/"><img class="brand-logo" src="${ctx}/img/logo.svg" alt="" width="32" height="32"><span class="brand-name">Skill<span>Hub</span></span></a>
 
     <p class="nav-label">Menu</p>
     <nav class="nav">
@@ -50,7 +50,8 @@
                 <small>${user.admin ? 'Administrator' : 'Student'}</small>
             </div>
         </div>
-        <a class="nav-link" href="${ctx}/logout">
+        <a class="nav-link" href="${ctx}/logout" data-confirm="You will need to sign in again to continue."
+           data-confirm-title="Sign out?" data-confirm-button="Sign out" data-confirm-type="primary">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
             Sign out
         </a>

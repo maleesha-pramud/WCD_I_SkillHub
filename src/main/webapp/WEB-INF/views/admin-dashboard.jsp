@@ -7,7 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin Dashboard - SkillHub</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/img/logo.svg">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <script src="${pageContext.request.contextPath}/js/app.js" defer></script>
 </head>
 <body>
 <c:set var="ctx" value="${pageContext.request.contextPath}"/>
@@ -74,7 +76,8 @@
                                     <td class="cell-muted"><c:out value="${s.email}"/></td>
                                     <td class="right">
                                         <form action="${ctx}/admin/dashboard" method="post"
-                                              onsubmit="return confirm('Remove this student?');">
+                                              data-confirm-title="Remove student?" data-confirm-button="Remove"
+                                              data-confirm="<c:out value='${s.fullName}'/> will be removed together with their enrolments and attendance records.">
                                             <input type="hidden" name="action" value="deleteStudent">
                                             <input type="hidden" name="username" value="<c:out value='${s.username}'/>">
                                             <button class="btn btn-ghost-danger" type="submit">Remove</button>

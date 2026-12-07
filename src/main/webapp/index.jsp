@@ -7,13 +7,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SkillHub Training Academy</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/img/logo.svg">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <script src="${pageContext.request.contextPath}/js/app.js" defer></script>
 </head>
 <body>
 <c:set var="ctx" value="${pageContext.request.contextPath}"/>
 
 <header class="topbar">
-    <a class="brand" href="${ctx}/"><span class="brand-mark">S</span>SkillHub</a>
+    <a class="brand" href="${ctx}/"><img class="brand-logo" src="${ctx}/img/logo.svg" alt="" width="32" height="32"><span class="brand-name">Skill<span>Hub</span></span></a>
     <nav class="links">
         <a class="btn btn-secondary btn-sm" href="${ctx}/login">Sign in</a>
         <a class="btn btn-primary btn-sm" href="${ctx}/register">Get started</a>
