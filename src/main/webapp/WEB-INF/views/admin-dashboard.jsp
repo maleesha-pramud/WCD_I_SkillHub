@@ -65,17 +65,17 @@
                 <c:otherwise>
                     <div class="table-wrap">
                         <table>
-                            <thead><tr><th>Full name</th><th>Username</th><th class="right">Action</th></tr></thead>
+                            <thead><tr><th>Full name</th><th>Email</th><th class="right">Action</th></tr></thead>
                             <tbody>
                             <c:forEach var="s" items="${students}">
                                 <tr>
                                     <td class="cell-title"><c:out value="${s.fullName}"/></td>
-                                    <td class="cell-muted"><c:out value="${s.username}"/></td>
+                                    <td class="cell-muted"><c:out value="${s.email}"/></td>
                                     <td class="right">
                                         <form action="${ctx}/admin/dashboard" method="post"
                                               onsubmit="return confirm('Remove this student?');">
                                             <input type="hidden" name="action" value="deleteStudent">
-                                            <input type="hidden" name="username" value="<c:out value='${s.username}'/>">
+                                            <input type="hidden" name="email" value="<c:out value='${s.email}'/>">
                                             <button class="btn btn-ghost-danger" type="submit">Remove</button>
                                         </form>
                                     </td>

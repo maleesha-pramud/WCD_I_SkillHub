@@ -23,17 +23,17 @@ public class DataStore {
         users.add(user);
     }
 
-    public synchronized User findUser(String username) {
+    public synchronized User findUser(String email) {
         for (User u : users) {
-            if (u.getUsername().equalsIgnoreCase(username)) {
+            if (u.getEmail().equalsIgnoreCase(email)) {
                 return u;
             }
         }
         return null;
     }
 
-    public synchronized User login(String username, String password) {
-        User u = findUser(username);
+    public synchronized User login(String email, String password) {
+        User u = findUser(email);
         if (u != null && u.getPassword().equals(password)) {
             return u;
         }
@@ -50,10 +50,10 @@ public class DataStore {
         return list;
     }
 
-    public synchronized void deleteStudent(String username) {
-        users.removeIf(u -> u.getUsername().equals(username) && !u.isAdmin());
-        enrolments.removeIf(e -> e.getUsername().equals(username));
-        attendanceList.removeIf(a -> a.getUsername().equals(username));
+    public synchronized void deleteStudent(String email) {
+        users.removeIf(u -> u.getEmail().equals(email) && !u.isAdmin());
+        enrolments.removeIf(e -> e.getEmail().equals(email));
+        attendanceList.removeIf(a -> a.getEmail().equals(email));
     }
 
     // ---------- trainers ----------
@@ -132,20 +132,20 @@ public class DataStore {
 
     // ---------- enrolments ----------
 
-    public synchronized boolean enrol(String username, Course course) {
+    public synchronized boolean enrol(String email, Course course) {
         for (Enrolment e : enrolments) {
-            if (e.getUsername().equals(username) && e.getCourse().getId() == course.getId()) {
+            if (e.getEmail().equals(email) && e.getCourse().getId() == course.getId()) {
                 return false; // already enrolled
             }
         }
-        enrolments.add(new Enrolment(username, course));
+        enrolments.add(new Enrolment(email, course));
         return true;
     }
 
-    public synchronized List<Enrolment> getEnrolments(String username) {
+    public synchronized List<Enrolment> getEnrolments(String email) {
         List<Enrolment> list = new ArrayList<>();
         for (Enrolment e : enrolments) {
-            if (e.getUsername().equals(username)) {
+            if (e.getEmail().equals(email)) {
                 list.add(e);
             }
         }
@@ -157,7 +157,7 @@ public class DataStore {
         List<User> list = new ArrayList<>();
         for (Enrolment e : enrolments) {
             if (e.getCourse().getId() == courseId) {
-                User u = findUser(e.getUsername());
+                User u = findUser(e.getEmail());
                 if (u != null) {
                     list.add(u);
                 }
@@ -166,9 +166,9 @@ public class DataStore {
         return list;
     }
 
-    public synchronized boolean isEnrolled(String username, int courseId) {
+    public synchronized boolean isEnrolled(String email, int courseId) {
         for (Enrolment e : enrolments) {
-            if (e.getUsername().equals(username) && e.getCourse().getId() == courseId) {
+            if (e.getEmail().equals(email) && e.getCourse().getId() == courseId) {
                 return true;
             }
         }
@@ -181,10 +181,10 @@ public class DataStore {
         attendanceList.add(attendance);
     }
 
-    public synchronized List<Attendance> getAttendance(String username) {
+    public synchronized List<Attendance> getAttendance(String email) {
         List<Attendance> list = new ArrayList<>();
         for (Attendance a : attendanceList) {
-            if (a.getUsername().equals(username)) {
+            if (a.getEmail().equals(email)) {
                 list.add(a);
             }
         }

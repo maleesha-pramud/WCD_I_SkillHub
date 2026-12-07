@@ -32,7 +32,7 @@ public class AdminServlet extends HttpServlet {
         String action = request.getParameter("action");
 
         if ("deleteStudent".equals(action)) {
-            store.deleteStudent(request.getParameter("username"));
+            store.deleteStudent(request.getParameter("email"));
             request.setAttribute("message", "Student removed");
         }
 

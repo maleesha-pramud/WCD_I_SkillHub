@@ -26,7 +26,7 @@ public class CourseServlet extends HttpServlet {
 
         // ids of the courses this student already joined (to show "Enrolled" on the page)
         Set<Integer> enrolledIds = new HashSet<>();
-        for (Enrolment e : store.getEnrolments(user.getUsername())) {
+        for (Enrolment e : store.getEnrolments(user.getEmail())) {
             enrolledIds.add(e.getCourse().getId());
         }
         request.setAttribute("enrolledIds", enrolledIds);
@@ -47,7 +47,7 @@ public class CourseServlet extends HttpServlet {
 
             if (course == null) {
                 request.setAttribute("error", "Course not found");
-            } else if (store.enrol(user.getUsername(), course)) {
+            } else if (store.enrol(user.getEmail(), course)) {
                 request.setAttribute("message", "You enrolled in " + course.getName());
             } else {
                 request.setAttribute("error", "You are already enrolled in this course");

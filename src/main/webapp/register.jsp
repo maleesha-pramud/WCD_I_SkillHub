@@ -35,8 +35,8 @@
                     <input class="input" id="fullName" type="text" name="fullName" value="<c:out value='${param.fullName}'/>" required>
                 </div>
                 <div class="field">
-                    <label for="username">Username</label>
-                    <input class="input" id="username" type="text" name="username" value="<c:out value='${param.username}'/>" required>
+                    <label for="email">Email</label>
+                    <input class="input" id="email" type="email" name="email" placeholder="you@example.com" value="<c:out value='${param.email}'/>" required>
                 </div>
                 <div class="field">
                     <label for="password">Password</label>

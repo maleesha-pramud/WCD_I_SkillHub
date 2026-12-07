@@ -22,19 +22,21 @@ public class RegisterServlet extends HttpServlet {
             throws ServletException, IOException {
 
         String fullName = request.getParameter("fullName");
-        String username = request.getParameter("username");
+        String email = request.getParameter("email");
         String password = request.getParameter("password");
 
         DataStore store = (DataStore) getServletContext().getAttribute("store");
 
-        if (isEmpty(fullName) || isEmpty(username) || isEmpty(password)) {
+        if (isEmpty(fullName) || isEmpty(email) || isEmpty(password)) {
             request.setAttribute("error", "All fields are required");
+        } else if (!email.trim().matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
+            request.setAttribute("error", "Please enter a valid email address");
         } else if (password.length() < 4) {
             request.setAttribute("error", "Password must have at least 4 characters");
-        } else if (store.findUser(username) != null) {
-            request.setAttribute("error", "Username already exists");
+        } else if (store.findUser(email.trim()) != null) {
+            request.setAttribute("error", "An account with this email already exists");
         } else {
-            store.addUser(new User(username.trim(), password, fullName.trim(), "STUDENT"));
+            store.addUser(new User(email.trim().toLowerCase(), password, fullName.trim(), "STUDENT"));
             response.sendRedirect(request.getContextPath() + "/login?registered=true");
             return;
         }
