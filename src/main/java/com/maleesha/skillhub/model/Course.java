@@ -29,4 +29,16 @@ public class Course {
     public String getDuration() {
         return duration;
     }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setTrainer(Trainer trainer) {
+        this.trainer = trainer;
+    }
+
+    public void setDuration(String duration) {
+        this.duration = duration;
+    }
 }

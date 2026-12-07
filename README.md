@@ -17,7 +17,7 @@ New students can also register from the Register page.
 ## Features
 
 - **Student**: register, login, view courses with their trainer, enrol in a course, view own courses and attendance, logout
-- **Admin**: login, add trainers, add courses (and pick their trainer), view / remove students, mark attendance, see number of active sessions, logout
+- **Admin**: login, manage trainers and courses (create, view, edit, delete), view / remove students, mark attendance, see number of active sessions, logout
 
 ## Run from IntelliJ (quick start)
 
@@ -46,7 +46,8 @@ src/main/java/com/maleesha/skillhub
 ├── model      User, Trainer, Course, Enrolment, Attendance, DataStore (in-memory data)
 ├── listener   AppContextListener (loads sample data), SessionListener (counts sessions)
 ├── filter     AuthFilter (authentication + role authorisation)
-└── servlet    Login, Logout, Register, StudentDashboard, Course, Admin, Attendance, Trainer
+└── servlet    Login, Logout, Register, StudentDashboard, Course, Admin, Attendance,
+               Trainer, ManageCourse
 src/main/webapp
 ├── index.jsp, login.jsp, register.jsp, error.jsp   (public pages)
 ├── css/style.css
@@ -54,15 +55,15 @@ src/main/webapp
     ├── web.xml                                      (deployment descriptor)
     └── views  header.jsp, student-dashboard.jsp, courses.jsp,
                admin-dashboard.jsp, attendance.jsp,
-               trainers.jsp                          (only reachable through servlets)
+               trainers.jsp, manage-courses.jsp      (only reachable through servlets)
 ```
 
 ## Where each requirement is implemented
 
 | Requirement | Where |
 |---|---|
-| 8 Servlets (min 5) | `servlet` package, all mapped in `web.xml` |
-| 10 JSP pages (min 6) | `webapp` and `WEB-INF/views` |
+| 9 Servlets (min 5) | `servlet` package, all mapped in `web.xml` |
+| 11 JSP pages (min 6) | `webapp` and `WEB-INF/views` |
 | Login / Logout | `LoginServlet`, `LogoutServlet` (`session.invalidate()`) |
 | Session management | `user` stored in `HttpSession`, 30 min timeout, http-only cookie (`web.xml`) |
 | Session tracking | session cookie (`JSESSIONID`), "remember me" cookie (`rememberUser`), hidden form fields, `encodeRedirectURL()` in `LoginServlet`, `SessionListener` counts active sessions |
@@ -70,6 +71,7 @@ src/main/webapp
 | ServletContext | `DataStore` and `academyName` (context-param) kept in application scope |
 | ServletConfig | `LoginServlet` reads its `init-param`s (`sessionTimeoutMinutes`, `rememberMeDays`) in `init()` |
 | Listeners | `AppContextListener` (ServletContextListener), `SessionListener` (HttpSessionListener) |
+| CRUD | `TrainerServlet` (`/admin/trainers`) and `ManageCourseServlet` (`/admin/courses`): add, list, edit (`?edit=id`), delete |
 | Filter | `AuthFilter` on `/student/*` and `/admin/*` |
 | Authentication | `AuthFilter` redirects to login if there is no user in session |
 | Authorisation | `AuthFilter` returns 403 if a student opens `/admin/*` or admin opens `/student/*` |
@@ -85,9 +87,11 @@ src/main/webapp
 - Only one admin account, created at startup.
 - Trainers are managed by the admin (name, email, specialisation); each course has one trainer. Trainers do not log in.
 - Attendance can only be marked for a student who is enrolled in that course.
+- A trainer who still teaches a course cannot be deleted; change the course's trainer first.
+- Deleting a course also deletes its enrolments and attendance records.
 
 ## Future improvements
 
 - Use a database (MySQL) with a DAO layer.
 - Hash passwords (e.g. BCrypt) and use HTTPS.
-- Add trainer logins, course edit/delete, and reports.
+- Add trainer logins and reports.

@@ -75,6 +75,25 @@ public class DataStore {
         return new ArrayList<>(trainers);
     }
 
+    public synchronized void updateTrainer(int id, String name, String email, String specialisation) {
+        Trainer t = findTrainer(id);
+        if (t != null) {
+            t.setName(name);
+            t.setEmail(email);
+            t.setSpecialisation(specialisation);
+        }
+    }
+
+    /** Returns false if the trainer still teaches a course (it must be re-assigned first). */
+    public synchronized boolean deleteTrainer(int id) {
+        for (Course c : courses) {
+            if (c.getTrainer().getId() == id) {
+                return false;
+            }
+        }
+        return trainers.removeIf(t -> t.getId() == id);
+    }
+
     // ---------- courses ----------
 
     public synchronized void addCourse(String name, Trainer trainer, String duration) {
@@ -94,6 +113,23 @@ public class DataStore {
         return new ArrayList<>(courses);
     }
 
+    // Enrolments keep a reference to the same Course object, so they see the changes too
+    public synchronized void updateCourse(int id, String name, Trainer trainer, String duration) {
+        Course c = findCourse(id);
+        if (c != null) {
+            c.setName(name);
+            c.setTrainer(trainer);
+            c.setDuration(duration);
+        }
+    }
+
+    /** Deletes the course together with its enrolments and attendance records. */
+    public synchronized void deleteCourse(int id) {
+        courses.removeIf(c -> c.getId() == id);
+        enrolments.removeIf(e -> e.getCourse().getId() == id);
+        attendanceList.removeIf(a -> a.getCourse().getId() == id);
+    }
+
     // ---------- enrolments ----------
 
     public synchronized boolean enrol(String username, Course course) {
@@ -111,6 +147,20 @@ public class DataStore {
         for (Enrolment e : enrolments) {
             if (e.getUsername().equals(username)) {
                 list.add(e);
+            }
+        }
+        return list;
+    }
+
+    /** Students who are enrolled in the given course. */
+    public synchronized List<User> getEnrolledStudents(int courseId) {
+        List<User> list = new ArrayList<>();
+        for (Enrolment e : enrolments) {
+            if (e.getCourse().getId() == courseId) {
+                User u = findUser(e.getUsername());
+                if (u != null) {
+                    list.add(u);
+                }
             }
         }
         return list;

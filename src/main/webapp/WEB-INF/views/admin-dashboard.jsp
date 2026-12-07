@@ -21,9 +21,9 @@
         <div class="page-header">
             <div>
                 <h1>Dashboard</h1>
-                <p>Manage courses and students of ${applicationScope.academyName}.</p>
+                <p>Overview of ${applicationScope.academyName}.</p>
             </div>
-            <a class="btn btn-secondary" href="${ctx}/admin/attendance">Mark attendance</a>
+            <a class="btn btn-secondary" href="${ctx}/admin/courses">Manage courses</a>
         </div>
 
         <c:if test="${not empty message}"><div class="alert alert-success">${message}</div></c:if>
@@ -43,55 +43,16 @@
                 <div class="stat-value">${courses.size()}</div>
             </div>
             <div class="stat">
+                <div class="stat-top">Trainers
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div class="stat-value">${trainers.size()}</div>
+            </div>
+            <div class="stat">
                 <div class="stat-top">Active sessions
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                 </div>
                 <div class="stat-value">${applicationScope.activeUsers}</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header"><h2>Add a new course</h2></div>
-            <div class="card-body">
-                <form action="${ctx}/admin/dashboard" method="post" class="form-grid">
-                    <input type="hidden" name="action" value="addCourse">
-                    <div class="field">
-                        <label for="name">Course name</label>
-                        <input class="input" id="name" type="text" name="name" placeholder="e.g. Cloud Computing" required>
-                    </div>
-                    <div class="field">
-                        <label for="trainerId">Trainer</label>
-                        <select class="input" id="trainerId" name="trainerId" required>
-                            <c:forEach var="t" items="${trainers}">
-                                <option value="${t.id}"><c:out value="${t.name}"/></option>
-                            </c:forEach>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="duration">Duration</label>
-                        <input class="input" id="duration" type="text" name="duration" placeholder="e.g. 2 Months" required>
-                    </div>
-                    <button class="btn btn-primary" type="submit">Add course</button>
-                </form>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header"><h2>Courses</h2><span>${courses.size()} total</span></div>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>ID</th><th>Course</th><th>Trainer</th><th>Duration</th></tr></thead>
-                    <tbody>
-                    <c:forEach var="course" items="${courses}">
-                        <tr>
-                            <td class="cell-muted">#${course.id}</td>
-                            <td class="cell-title"><c:out value="${course.name}"/></td>
-                            <td class="cell-muted"><c:out value="${course.trainer.name}"/></td>
-                            <td class="cell-muted"><c:out value="${course.duration}"/></td>
-                        </tr>
-                    </c:forEach>
-                    </tbody>
-                </table>
             </div>
         </div>
 

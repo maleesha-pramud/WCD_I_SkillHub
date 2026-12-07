@@ -103,6 +103,32 @@ h1, h2, h3 {
     background: var(--danger-soft);
 }
 
+.btn-ghost {
+    height: 32px;
+    padding: 0 12px;
+    background: transparent;
+    color: var(--primary);
+}
+
+.btn-ghost:hover {
+    background: var(--primary-soft);
+}
+
+/* Edit + Delete buttons next to each other in a table row */
+.row-actions {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.row-actions form {
+    margin: 0;
+}
+
+.card-header a {
+    font-size: 13px;
+    font-weight: 600;
+}
+
 .btn-block {
     width: 100%;
 }
