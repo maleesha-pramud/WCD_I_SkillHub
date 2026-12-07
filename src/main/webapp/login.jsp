@@ -33,9 +33,9 @@
 
             <form action="${ctx}/login" method="post">
                 <div class="field">
-                    <label for="email">Email</label>
+                    <label for="username">Username or email</label>
                     <%-- pre-filled from the "rememberUser" cookie, if it exists --%>
-                    <input class="input" id="email" type="email" name="email" placeholder="you@example.com"
+                    <input class="input" id="username" type="text" name="username" placeholder="e.g. student1 or kamal@gmail.com"
                            value="<c:out value='${cookie.rememberUser.value}'/>" required>
                 </div>
                 <div class="field">
@@ -44,7 +44,7 @@
                 </div>
                 <label class="check">
                     <input type="checkbox" name="remember" ${not empty cookie.rememberUser ? 'checked' : ''}>
-                    Remember my email
+                    Remember my username
                 </label>
                 <button class="btn btn-primary btn-block" type="submit">Sign in</button>
             </form>
@@ -52,7 +52,7 @@
             <p class="switch">New student? <a href="${ctx}/register">Create an account</a></p>
 
             <div class="demo">
-                Demo accounts &mdash; Admin: <code>admin@skillhub.lk / admin123</code> &middot; Student: <code>kamal@gmail.com / 1234</code>
+                Demo accounts &mdash; Admin: <code>admin / admin123</code> &middot; Student: <code>student1 / 1234</code>
             </div>
         </div>
     </main>

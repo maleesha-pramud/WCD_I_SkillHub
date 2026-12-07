@@ -2,16 +2,16 @@ package com.maleesha.skillhub.model;
 
 public class Enrolment {
 
-    private String email;
+    private String username;
     private Course course;
 
-    public Enrolment(String email, Course course) {
-        this.email = email;
+    public Enrolment(String username, Course course) {
+        this.username = username;
         this.course = course;
     }
 
-    public String getEmail() {
-        return email;
+    public String getUsername() {
+        return username;
     }
 
     public Course getCourse() {

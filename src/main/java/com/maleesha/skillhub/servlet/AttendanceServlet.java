@@ -44,19 +44,19 @@ public class AttendanceServlet extends HttpServlet {
 
         DataStore store = (DataStore) getServletContext().getAttribute("store");
 
-        String email = request.getParameter("email");
+        String username = request.getParameter("username");
         String date = request.getParameter("date");
         boolean present = "true".equals(request.getParameter("present"));
 
         try {
             Course course = store.findCourse(Integer.parseInt(request.getParameter("courseId")));
 
-            if (course == null || store.findUser(email) == null || date == null || date.isEmpty()) {
+            if (course == null || store.findUser(username) == null || date == null || date.isEmpty()) {
                 request.setAttribute("error", "Please select a student, course and date");
-            } else if (!store.isEnrolled(email, course.getId())) {
+            } else if (!store.isEnrolled(username, course.getId())) {
                 request.setAttribute("error", "This student is not enrolled in " + course.getName());
             } else {
-                store.addAttendance(new Attendance(email, course, date, present));
+                store.addAttendance(new Attendance(username, course, date, present));
                 request.setAttribute("message", "Attendance saved");
             }
         } catch (NumberFormatException e) {

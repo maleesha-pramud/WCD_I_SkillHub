@@ -36,15 +36,15 @@ public class LoginServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String email = request.getParameter("email");
+        String username = request.getParameter("username");
         String password = request.getParameter("password");
         boolean remember = request.getParameter("remember") != null;
 
         DataStore store = (DataStore) getServletContext().getAttribute("store");
-        User user = store.login(email == null ? null : email.trim(), password);
+        User user = store.login(username, password);
 
         if (user == null) {
-            request.setAttribute("error", "Invalid email or password");
+            request.setAttribute("error", "Invalid username / email or password");
             request.getRequestDispatcher("/login.jsp").forward(request, response);
             return;
         }
@@ -58,8 +58,8 @@ public class LoginServlet extends HttpServlet {
         session.setAttribute("user", user);
         session.setMaxInactiveInterval(sessionTimeoutMinutes * 60);
 
-        // "Remember me" cookie - only stores the email (never the password)
-        Cookie cookie = new Cookie("rememberUser", user.getEmail());
+        // "Remember me" cookie - only stores the username (never the password)
+        Cookie cookie = new Cookie("rememberUser", user.getUsername());
         cookie.setPath(request.getContextPath());
         cookie.setHttpOnly(true);
         cookie.setMaxAge(remember ? rememberMeDays * 24 * 60 * 60 : 0); // 0 = delete the cookie

@@ -46,8 +46,8 @@
                     </div>
                     <%-- 2. choose a student enrolled in that course --%>
                     <div class="field">
-                        <label for="email">Student</label>
-                        <select class="input" id="email" name="email" required ${empty selectedCourse ? 'disabled' : ''}>
+                        <label for="username">Student</label>
+                        <select class="input" id="username" name="username" required ${empty selectedCourse ? 'disabled' : ''}>
                             <c:choose>
                                 <c:when test="${empty selectedCourse}">
                                     <option value="">Select a course first</option>
@@ -58,7 +58,7 @@
                                 <c:otherwise>
                                     <option value="">Select student</option>
                                     <c:forEach var="s" items="${students}">
-                                        <option value="<c:out value='${s.email}'/>"><c:out value="${s.fullName}"/></option>
+                                        <option value="<c:out value='${s.username}'/>"><c:out value="${s.fullName}"/></option>
                                     </c:forEach>
                                 </c:otherwise>
                             </c:choose>
@@ -96,7 +96,7 @@
                             <c:forEach var="a" items="${records}">
                                 <tr>
                                     <td class="cell-muted">${a.date}</td>
-                                    <td class="cell-title"><c:out value="${a.email}"/></td>
+                                    <td class="cell-title"><c:out value="${a.username}"/></td>
                                     <td class="cell-muted"><c:out value="${a.course.name}"/></td>
                                     <td class="right">
                                         <span class="badge ${a.present ? 'badge-success' : 'badge-danger'}">${a.present ? 'Present' : 'Absent'}</span>

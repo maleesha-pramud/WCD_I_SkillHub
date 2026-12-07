@@ -20,7 +20,7 @@ public class StudentDashboardServlet extends HttpServlet {
         User user = (User) request.getSession().getAttribute("user");
         DataStore store = (DataStore) getServletContext().getAttribute("store");
 
-        List<Attendance> attendance = store.getAttendance(user.getEmail());
+        List<Attendance> attendance = store.getAttendance(user.getUsername());
 
         // attendance rate = present classes / all recorded classes
         int present = 0;
@@ -32,7 +32,7 @@ public class StudentDashboardServlet extends HttpServlet {
         int rate = attendance.isEmpty() ? 0 : present * 100 / attendance.size();
 
         // request scope data for the JSP
-        request.setAttribute("enrolments", store.getEnrolments(user.getEmail()));
+        request.setAttribute("enrolments", store.getEnrolments(user.getUsername()));
         request.setAttribute("attendance", attendance);
         request.setAttribute("attendanceRate", rate);
 
