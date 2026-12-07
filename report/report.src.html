@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SkillHub Training Portal - Project Report</title>
+<style>
+    @page { size: A4; margin: 20mm 19mm 20mm 19mm; }
+    * { box-sizing: border-box; }
+    body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.42; color: #1a1a1a; margin: 0; }
+    h1 { font-size: 18pt; color: #000; margin: 0 0 10px; padding-bottom: 5px; border-bottom: 1.5px solid #333; }
+    h2 { font-size: 13.5pt; color: #1a1a1a; margin: 18px 0 6px; }
+    h3 { font-size: 12pt; color: #1a1a1a; margin: 14px 0 4px; }
+    p { margin: 0 0 8px; text-align: justify; }
+    ul, ol { margin: 0 0 8px; padding-left: 22px; }
+    li { margin-bottom: 2px; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 10pt; background: #f1f2f6; padding: 0 3px; border-radius: 3px; }
+    pre { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; line-height: 1.35; background: #f7f8fb; border: 1px solid #dfe2ea; border-radius: 4px; padding: 8px 10px; white-space: pre-wrap; margin: 0 0 10px; page-break-inside: avoid; }
+    .appendix pre { page-break-inside: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 10.5pt; page-break-inside: auto; }
+    tr { page-break-inside: avoid; }
+    table.short { page-break-inside: avoid; }
+    th, td { border: 1px solid #c9cdd8; padding: 4px 7px; text-align: left; vertical-align: top; }
+    th { background: #f0f0f0; color: #000; }
+    .section { margin-top: 20px; }
+    .newpage { page-break-before: always; margin-top: 0; }
+    h1, h2, h3 { page-break-after: avoid; }
+    figure { margin: 8px 0 14px; text-align: center; page-break-inside: avoid; }
+    figure svg, figure img { max-width: 100%; }
+    figure img { border: 1px solid #d5d8e0; }
+    figcaption { font-size: 9.5pt; color: #555; margin-top: 4px; font-style: italic; }
+    .two { display: flex; gap: 10px; }
+    .two figure { flex: 1; }
+    .pass { color: #15803d; font-weight: bold; }
+    .note { background: #f5f5f5; border-left: 3px solid #555; padding: 6px 10px; margin: 6px 0 10px; font-size: 10.5pt; }
+
+    /* cover */
+    .cover { height: 250mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .cover img { width: 90px; height: 90px; margin-bottom: 18px; }
+    .cover .title { font-size: 28pt; font-weight: bold; color: #000; margin: 0; }
+    .cover .sub { font-size: 14pt; color: #555; margin: 6px 0 36px; }
+    .cover table { width: 75%; font-size: 12pt; }
+    .cover td:first-child { width: 38%; font-weight: bold; background: #f0f0f0; }
+
+    .toc { list-style: none; padding: 0; }
+    .toc li { border-bottom: 1px dotted #bbb; padding: 3px 0; }
+    .toc a { display: flex; color: inherit; text-decoration: none; }
+    .toc li span:first-child { flex: 1; }
+    .toc li span + span { width: 30px; text-align: right; }
+
+    svg text { font-family: Calibri, "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- ======================= COVER ======================= -->
+<div class="cover">
+    <img src="../src/main/webapp/img/logo.svg" alt="SkillHub logo">
+    <p class="title">SkillHub Training Portal</p>
+    <p class="sub">A Java EE web application for SkillHub Training Academy</p>
+    <table class="short">
+        <tr><td>Project Title</td><td>SkillHub Training Portal</td></tr>
+        <tr><td>Student Name</td><td>Maleesha Pramud</td></tr>
+        <tr><td>Student ID</td><td>[ Your Student ID ]</td></tr>
+        <tr><td>Batch</td><td>[ Your Batch ]</td></tr>
+        <tr><td>Unit Name</td><td>HF2J - Web Component Development I</td></tr>
+        <tr><td>Submission Date</td><td>[ Submission Date ]</td></tr>
+    </table>
+</div>
+
+<!-- ======================= CONTENTS ======================= -->
+<div class="section newpage">
+    <h1>Table of Contents</h1>
+    <ul class="toc">
+        <li><span>1. Introduction</span></li>
+        <li><span>2. Requirements Analysis</span></li>
+        <li><span>3. Application Planning</span></li>
+        <li><span>4. Application Architecture</span></li>
+        <li><span>5. Web Application Structure</span></li>
+        <li><span>6. Servlet Development</span></li>
+        <li><span>7. JSP Development</span></li>
+        <li><span>8. Web Container Features</span></li>
+        <li><span>9. Session Management</span></li>
+        <li><span>10. Security Implementation</span></li>
+        <li><span>11. Deployment and Testing</span></li>
+        <li><span>12. Operational Maintenance</span></li>
+        <li><span>13. Conclusion</span></li>
+        <li><span>Appendix A - web.xml</span></li>
+        <li><span>Appendix B - Selected Source Code</span></li>
+        <li><span>Appendix C - More Screenshots</span></li>
+    </ul>
+
+    <h2>List of Figures</h2>
+    <ul class="toc">
+        <li><span>Figure 1 - Use case diagram</span></li>
+        <li><span>Figure 2 - System architecture (MVC)</span></li>
+        <li><span>Figure 3 - Class diagram of the model</span></li>
+        <li><span>Figure 4 - Login request flow</span></li>
+        <li><span>Figure 5 - Deployment architecture</span></li>
+        <li><span>Figure 6 - Session life cycle</span></li>
+        <li><span>Figure 7 - AuthFilter decision flow</span></li>
+        <li><span>Figures 8 - 9 - Screenshots of the deployed application</span></li>
+    </ul>
+</div>
+
+<!-- ======================= 1 ======================= -->
+<div class="section newpage">
+    <h1>1. Introduction</h1>
+    <p>SkillHub Training Academy is a training organisation that runs technology, business and professional
+        development programmes. Right now most of their work is done by hand. Student registrations, course
+        enrolments, trainer details and attendance records are all kept manually, so it takes a lot of time and
+        it is easy to make mistakes.</p>
+    <p>For this assignment I built a web based training portal called <b>SkillHub Training Portal</b>. It is a
+        Java EE web application made with <b>Servlets, JSP and JSTL</b> and it runs on <b>Apache Tomcat 10.1</b>
+        (Jakarta EE 10, Java 17). As the scenario asks, the application does not use a database. All the data is kept
+        in Java objects (lists) inside the <code>ServletContext</code>, which is the application scope.</p>
+    <p>The portal has two types of users:</p>
+    <ul>
+        <li><b>Students</b> can create an account, log in, see the course catalogue with trainer details, enrol in
+            courses and check their own courses and attendance.</li>
+        <li><b>The administrator</b> can manage trainers and courses (add, view, edit and delete), view and remove
+            students, mark attendance and see how many sessions are active.</li>
+    </ul>
+    <p>The main goal of this project was to use the web component concepts from the unit in a real working
+        application: servlets, JSP, the deployment descriptor (<code>web.xml</code>), <code>RequestDispatcher</code>,
+        <code>ServletContext</code>, filters, listeners, attribute scopes, session management and security.
+        This report explains how I analysed the requirements, how I designed the application and how each of these
+        features was built, deployed and tested.</p>
+</div>
+
+<!-- ======================= 2 ======================= -->
+<div class="section">
+    <h1>2. Requirements Analysis</h1>
+
+    <h2>2.1 Users of the system</h2>
+    <table class="short">
+        <tr><th style="width:18%">User</th><th>Description</th></tr>
+        <tr><td>Guest</td><td>A person who is not logged in. They can only see the home page, the login page and the register page.</td></tr>
+        <tr><td>Student</td><td>A learner at the academy. They register themselves, log in, enrol in courses and check their progress.</td></tr>
+        <tr><td>Administrator</td><td>A staff member who manages trainers, courses, students and attendance. There is one admin account.</td></tr>
+    </table>
+
+    <figure>
+        <svg viewBox="0 0 700 375" width="640" xmlns="http://www.w3.org/2000/svg">
+            <rect x="160" y="8" width="380" height="360" rx="10" fill="#f8f9ff" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="350" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#312e81">SkillHub Training Portal</text>
+            <!-- actors -->
+            <g stroke="#222" stroke-width="2" fill="none">
+                <circle cx="70" cy="140" r="13"/><line x1="70" y1="153" x2="70" y2="190"/><line x1="45" y1="165" x2="95" y2="165"/>
+                <line x1="70" y1="190" x2="50" y2="220"/><line x1="70" y1="190" x2="90" y2="220"/>
+                <circle cx="630" cy="140" r="13"/><line x1="630" y1="153" x2="630" y2="190"/><line x1="605" y1="165" x2="655" y2="165"/>
+                <line x1="630" y1="190" x2="610" y2="220"/><line x1="630" y1="190" x2="650" y2="220"/>
+            </g>
+            <text x="70" y="240" text-anchor="middle" font-size="13" font-weight="bold">Student</text>
+            <text x="630" y="240" text-anchor="middle" font-size="13" font-weight="bold">Admin</text>
+            <!-- links -->
+            <g stroke="#888" stroke-width="1">
+                <line x1="95" y1="170" x2="190" y2="65"/><line x1="95" y1="170" x2="190" y2="115"/>
+                <line x1="95" y1="170" x2="190" y2="165"/><line x1="95" y1="170" x2="190" y2="215"/>
+                <line x1="95" y1="175" x2="280" y2="300"/><line x1="95" y1="175" x2="280" y2="345"/>
+                <line x1="605" y1="170" x2="510" y2="65"/><line x1="605" y1="170" x2="510" y2="110"/>
+                <line x1="605" y1="170" x2="510" y2="155"/><line x1="605" y1="170" x2="510" y2="200"/>
+                <line x1="605" y1="170" x2="510" y2="245"/>
+                <line x1="605" y1="175" x2="420" y2="300"/><line x1="605" y1="175" x2="420" y2="345"/>
+            </g>
+            <g fill="#fff" stroke="#4f46e5" stroke-width="1.3">
+                <ellipse cx="262" cy="65" rx="78" ry="18"/><ellipse cx="262" cy="115" rx="78" ry="18"/>
+                <ellipse cx="262" cy="165" rx="78" ry="18"/><ellipse cx="262" cy="215" rx="78" ry="18"/>
+                <ellipse cx="438" cy="65" rx="78" ry="18"/><ellipse cx="438" cy="110" rx="78" ry="18"/>
+                <ellipse cx="438" cy="155" rx="78" ry="18"/><ellipse cx="438" cy="200" rx="78" ry="18"/>
+                <ellipse cx="438" cy="245" rx="78" ry="18"/>
+                <ellipse cx="350" cy="300" rx="72" ry="18" fill="#eef0ff"/><ellipse cx="350" cy="345" rx="72" ry="18" fill="#eef0ff"/>
+            </g>
+            <g font-size="11" text-anchor="middle" fill="#1f2430">
+                <text x="262" y="69">Register account</text><text x="262" y="119">View course catalogue</text>
+                <text x="262" y="169">Enrol in a course</text><text x="262" y="219">View my courses &amp; attendance</text>
+                <text x="438" y="69">Manage trainers (CRUD)</text><text x="438" y="114">Manage courses (CRUD)</text>
+                <text x="438" y="159">View / remove students</text><text x="438" y="204">Mark attendance</text>
+                <text x="438" y="249">View active sessions</text>
+                <text x="350" y="304">Log in (username / email)</text><text x="350" y="349">Log out</text>
+            </g>
+        </svg>
+        <figcaption>Figure 1 - Use case diagram</figcaption>
+    </figure>
+
+    <h2>2.2 Functional requirements</h2>
+    <table class="short">
+        <tr><th style="width:8%">ID</th><th>Requirement</th><th style="width:14%">User</th></tr>
+        <tr><td>FR1</td><td>A new student can register with full name, username, email and password.</td><td>Guest</td></tr>
+        <tr><td>FR2</td><td>Users can log in with their username <b>or</b> email and password, and log out.</td><td>All</td></tr>
+        <tr><td>FR3</td><td>Students can see all courses with the trainer and duration, and enrol in a course.</td><td>Student</td></tr>
+        <tr><td>FR4</td><td>Students can see their enrolled courses, attendance history and attendance rate.</td><td>Student</td></tr>
+        <tr><td>FR5</td><td>Admin can add, view, edit and delete trainers.</td><td>Admin</td></tr>
+        <tr><td>FR6</td><td>Admin can add, view, edit and delete courses and pick a trainer for each course.</td><td>Admin</td></tr>
+        <tr><td>FR7</td><td>Admin can view all registered students and remove a student.</td><td>Admin</td></tr>
+        <tr><td>FR8</td><td>Admin can mark attendance (present / absent) for students enrolled in a course.</td><td>Admin</td></tr>
+        <tr><td>FR9</td><td>Admin dashboard shows the number of students, courses, trainers and active sessions.</td><td>Admin</td></tr>
+    </table>
+
+    <h2>2.3 Non-functional requirements</h2>
+    <ul>
+        <li><b>Security:</b> only logged in users can open the portal pages, and each role can only open its own pages.</li>
+        <li><b>Usability:</b> clean and simple screens, clear error messages and a confirmation box before deleting anything.</li>
+        <li><b>Reliability:</b> every input is checked on the server so wrong data cannot be saved.</li>
+        <li><b>Portability:</b> the application is packed as a WAR file that runs on any Tomcat 10.1 server.</li>
+    </ul>
+
+    <h2>2.4 Constraints</h2>
+    <ul>
+        <li>No database management system can be used. Data must be kept with Java EE scopes and in-memory data structures.</li>
+        <li>The application must use Servlets and JSP, and must have at least 5 servlets, 6 JSP pages and 1 listener.</li>
+        <li>It must be configured with <code>web.xml</code> and deployed as a WAR file.</li>
+    </ul>
+
+    <h2>2.5 Assumptions</h2>
+    <p>The scenario does not give every detail, so I made these assumptions:</p>
+    <ol>
+        <li>Data is stored in memory, so all data is lost when the server restarts. Sample data is loaded every time the application starts.</li>
+        <li>Passwords are stored as plain text because this is a learning project. A real system would hash them.</li>
+        <li>There is only one administrator account and it is created when the application starts. Students cannot register as an admin.</li>
+        <li>Usernames and emails must be unique. Capital letters do not matter, so "Student1" and "student1" are the same. Usernames cannot contain <code>@</code>, so the login page knows if the user typed a username or an email.</li>
+        <li>New accounts need a password of 6 - 64 characters with at least one letter and one number. The sample accounts use the simple password <code>1234</code> only for demonstration.</li>
+        <li>Trainers are managed by the admin and they do not log in. Each course has exactly one trainer.</li>
+        <li>A trainer who still teaches a course cannot be deleted. The admin must give the course to another trainer first.</li>
+        <li>Deleting a course also deletes its enrolments and attendance records. Removing a student also deletes their enrolments and attendance.</li>
+        <li>Students enrol themselves and can enrol in the same course only once. There is no course fee, seat limit or unenrol option.</li>
+        <li>Only the admin marks attendance. A record is just Present or Absent, and there is one record per student, per course, per day.</li>
+        <li>Attendance can only be marked for students enrolled in that course, for today or a date up to one year back (not a future date).</li>
+        <li>A session ends after 30 minutes of no activity. "Remember me" only remembers the username for 7 days. It never stores the password and it does not log the user in automatically.</li>
+    </ol>
+</div>
+
+<!-- ======================= 3 ======================= -->
+<div class="section">
+    <h1>3. Application Planning</h1>
+    <h2>3.1 Purpose</h2>
+    <p>The purpose of the system is to move the academy's manual work into one secure web portal, so that students
+        can help themselves online and the administrator can manage the academy from one place.</p>
+
+    <h2>3.2 Objectives</h2>
+    <ul>
+        <li>Let students register and enrol in courses online without visiting the office.</li>
+        <li>Keep trainer and course information in one place and keep it up to date.</li>
+        <li>Record attendance quickly and let students see their own attendance rate.</li>
+        <li>Protect the data with login, sessions and role based access.</li>
+        <li>Use the Java EE web component features taught in the unit in a correct way.</li>
+    </ul>
+
+    <h2>3.3 Scope</h2>
+    <table class="short">
+        <tr><th style="width:50%">In scope</th><th>Out of scope</th></tr>
+        <tr>
+            <td><ul>
+                <li>Student registration, login and logout</li>
+                <li>Course catalogue and enrolment</li>
+                <li>Trainer and course management (CRUD)</li>
+                <li>Attendance marking and viewing</li>
+                <li>Role based security (Student / Admin)</li>
+                <li>Input validation and error pages</li>
+            </ul></td>
+            <td><ul>
+                <li>Database storage</li>
+                <li>Online payments and course fees</li>
+                <li>Trainer logins</li>
+                <li>Email notifications and password reset</li>
+                <li>Reports and certificates</li>
+            </ul></td>
+        </tr>
+    </table>
+
+    <h2>3.4 Expected benefits</h2>
+    <ul>
+        <li><b>Saves time:</b> registration and enrolment are done online by the students themselves.</li>
+        <li><b>Fewer mistakes:</b> the system checks every input, stops duplicate records and only allows attendance for enrolled students.</li>
+        <li><b>Better access:</b> students can check their courses and attendance at any time.</li>
+        <li><b>More secure:</b> only the right people can see and change information.</li>
+    </ul>
+
+    <h2>3.5 Tools and technologies</h2>
+    <table class="short">
+        <tr><th style="width:30%">Item</th><th>Used</th></tr>
+        <tr><td>Language</td><td>Java 17</td></tr>
+        <tr><td>Web technology</td><td>Jakarta Servlet 6.0, JSP 3.1, JSTL 3.0 (Jakarta EE 10)</td></tr>
+        <tr><td>Web container</td><td>Apache Tomcat 10.1</td></tr>
+        <tr><td>Build tool</td><td>Apache Maven (WAR packaging)</td></tr>
+        <tr><td>IDE</td><td>IntelliJ IDEA</td></tr>
+        <tr><td>Front end</td><td>HTML, CSS and a little plain JavaScript (no frameworks)</td></tr>
+    </table>
+</div>
+
+<!-- ======================= 4 ======================= -->
+<div class="section">
+    <h1>4. Application Architecture</h1>
+    <p>I used the <b>MVC (Model - View - Controller)</b> pattern because it keeps the code clean and easy to understand.</p>
+    <ul>
+        <li><b>Model:</b> plain Java classes (<code>User</code>, <code>Trainer</code>, <code>Course</code>, <code>Enrolment</code>,
+            <code>Attendance</code>) and <code>DataStore</code>, which keeps all the lists in memory.</li>
+        <li><b>Controller:</b> the servlets. They read the request, check the input, call the <code>DataStore</code> and choose which page to show.</li>
+        <li><b>View:</b> the JSP pages. They only show data. They do not have Java code inside, only JSTL and EL.</li>
+    </ul>
+    <p>Before a request reaches a protected servlet it goes through the <code>AuthFilter</code>, which checks the
+        login and the role. Two listeners prepare the application when it starts and count the active sessions.</p>
+
+    <figure>
+        <svg viewBox="0 0 720 330" width="660" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="a1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444"/></marker></defs>
+            <rect x="10" y="130" width="95" height="70" rx="8" fill="#fff" stroke="#444"/>
+            <text x="57" y="160" text-anchor="middle" font-size="13" font-weight="bold">Browser</text>
+            <text x="57" y="178" text-anchor="middle" font-size="10">(Student / Admin)</text>
+            <rect x="135" y="10" width="575" height="310" rx="10" fill="#f8f9ff" stroke="#6366f1" stroke-dasharray="5,4"/>
+            <text x="150" y="30" font-size="12" font-weight="bold" fill="#3730a3">Apache Tomcat 10.1 (Web Container)</text>
+            <rect x="155" y="45" width="100" height="50" rx="8" fill="#fff" stroke="#475569"/>
+            <text x="205" y="67" text-anchor="middle" font-size="12" font-weight="bold">web.xml</text>
+            <text x="205" y="83" text-anchor="middle" font-size="10">configuration</text>
+            <rect x="280" y="40" width="165" height="62" rx="8" fill="#f1f5f9" stroke="#475569"/>
+            <text x="362" y="60" text-anchor="middle" font-size="12" font-weight="bold">Listeners</text>
+            <text x="362" y="77" text-anchor="middle" font-size="10">AppContextListener (sample data)</text>
+            <text x="362" y="91" text-anchor="middle" font-size="10">SessionListener (counts sessions)</text>
+            <rect x="155" y="135" width="100" height="60" rx="8" fill="#fef3c7" stroke="#b45309"/>
+            <text x="205" y="161" text-anchor="middle" font-size="12" font-weight="bold">AuthFilter</text>
+            <text x="205" y="178" text-anchor="middle" font-size="10">login + role check</text>
+            <rect x="290" y="125" width="140" height="80" rx="8" fill="#e0e7ff" stroke="#4338ca"/>
+            <text x="360" y="150" text-anchor="middle" font-size="12" font-weight="bold">Servlets</text>
+            <text x="360" y="165" text-anchor="middle" font-size="10">(Controller)</text>
+            <text x="360" y="182" text-anchor="middle" font-size="10">Login, Register, Course,</text>
+            <text x="360" y="195" text-anchor="middle" font-size="10">Trainer, Attendance ...</text>
+            <rect x="485" y="40" width="205" height="85" rx="8" fill="#dcfce7" stroke="#15803d"/>
+            <text x="587" y="62" text-anchor="middle" font-size="12" font-weight="bold">Model</text>
+            <text x="587" y="80" text-anchor="middle" font-size="10">DataStore (in ServletContext)</text>
+            <text x="587" y="95" text-anchor="middle" font-size="10">User, Trainer, Course,</text>
+            <text x="587" y="110" text-anchor="middle" font-size="10">Enrolment, Attendance</text>
+            <rect x="485" y="190" width="205" height="65" rx="8" fill="#fce7f3" stroke="#be185d"/>
+            <text x="587" y="217" text-anchor="middle" font-size="12" font-weight="bold">JSP pages (View)</text>
+            <text x="587" y="235" text-anchor="middle" font-size="10">JSTL + EL, inside WEB-INF/views</text>
+            <g stroke="#444" stroke-width="1.4" fill="none" marker-end="url(#a1)">
+                <line x1="105" y1="165" x2="152" y2="165"/>
+                <line x1="255" y1="165" x2="287" y2="165"/>
+                <line x1="430" y1="145" x2="482" y2="112"/>
+                <line x1="430" y1="185" x2="482" y2="215"/>
+                <line x1="445" y1="71" x2="482" y2="71"/>
+                <polyline points="587,255 587,295 57,295 57,203"/>
+            </g>
+            <g font-size="9.5" fill="#333">
+                <text x="128" y="158" text-anchor="middle">request</text>
+                <text x="463" y="64" text-anchor="middle">creates</text>
+                <text x="440" y="132">read / save</text>
+                <text x="440" y="207">forward</text>
+                <text x="320" y="289" text-anchor="middle">HTML response sent back to the browser</text>
+            </g>
+        </svg>
+        <figcaption>Figure 2 - System architecture (MVC)</figcaption>
+    </figure>
+
+    <h2>4.1 Model design</h2>
+    <p>The model classes are simple JavaBeans with private fields and getters. A <code>Course</code> holds a
+        <code>Trainer</code> object, and <code>Enrolment</code> and <code>Attendance</code> link a student
+        (by username) to a <code>Course</code>. All the methods in <code>DataStore</code> are
+        <code>synchronized</code>, because many users can use the same lists at the same time.</p>
+    <figure>
+        <svg viewBox="0 0 720 300" width="660" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444"/></marker>
+                <marker id="d2" markerWidth="12" markerHeight="10" refX="1" refY="5" orient="auto"><path d="M1,5 L6,1 L11,5 L6,9 z" fill="#444"/></marker></defs>
+            <g font-size="10.5">
+                <rect x="250" y="10" width="220" height="120" fill="#dcfce7" stroke="#15803d"/>
+                <text x="360" y="27" text-anchor="middle" font-weight="bold" font-size="12">DataStore</text>
+                <line x1="250" y1="33" x2="470" y2="33" stroke="#15803d"/>
+                <text x="258" y="48">- users, trainers, courses : List</text>
+                <text x="258" y="62">- enrolments, attendanceList : List</text>
+                <line x1="250" y1="68" x2="470" y2="68" stroke="#15803d"/>
+                <text x="258" y="83">+ login(usernameOrEmail, password)</text>
+                <text x="258" y="97">+ addCourse / updateCourse / deleteCourse</text>
+                <text x="258" y="111">+ addTrainer / updateTrainer / deleteTrainer</text>
+                <text x="258" y="125">+ enrol, addAttendance, deleteStudent ...</text>
+
+                <rect x="10" y="175" width="130" height="117" fill="#fff" stroke="#4338ca"/>
+                <text x="75" y="192" text-anchor="middle" font-weight="bold" font-size="12">User</text>
+                <line x1="10" y1="198" x2="140" y2="198" stroke="#4338ca"/>
+                <text x="17" y="213">- username</text><text x="17" y="227">- email</text>
+                <text x="17" y="241">- password</text><text x="17" y="255">- fullName</text>
+                <text x="17" y="269">- role (ADMIN/STUDENT)</text><text x="17" y="285">+ isAdmin()</text>
+
+                <rect x="155" y="190" width="125" height="80" fill="#fff" stroke="#4338ca"/>
+                <text x="217" y="207" text-anchor="middle" font-weight="bold" font-size="12">Enrolment</text>
+                <line x1="155" y1="213" x2="280" y2="213" stroke="#4338ca"/>
+                <text x="162" y="229">- username</text><text x="162" y="243">- course : Course</text>
+
+                <rect x="300" y="175" width="125" height="95" fill="#fff" stroke="#4338ca"/>
+                <text x="362" y="192" text-anchor="middle" font-weight="bold" font-size="12">Course</text>
+                <line x1="300" y1="198" x2="425" y2="198" stroke="#4338ca"/>
+                <text x="307" y="213">- id</text><text x="307" y="227">- name</text>
+                <text x="307" y="241">- trainer : Trainer</text><text x="307" y="255">- duration</text>
+
+                <rect x="445" y="175" width="125" height="95" fill="#fff" stroke="#4338ca"/>
+                <text x="507" y="192" text-anchor="middle" font-weight="bold" font-size="12">Attendance</text>
+                <line x1="445" y1="198" x2="570" y2="198" stroke="#4338ca"/>
+                <text x="452" y="213">- username</text><text x="452" y="227">- course : Course</text>
+                <text x="452" y="241">- date</text><text x="452" y="255">- present : boolean</text>
+
+                <rect x="590" y="175" width="120" height="95" fill="#fff" stroke="#4338ca"/>
+                <text x="650" y="192" text-anchor="middle" font-weight="bold" font-size="12">Trainer</text>
+                <line x1="590" y1="198" x2="710" y2="198" stroke="#4338ca"/>
+                <text x="597" y="213">- id</text><text x="597" y="227">- name</text>
+                <text x="597" y="241">- email</text><text x="597" y="255">- specialisation</text>
+            </g>
+            <g stroke="#444" stroke-width="1.2" fill="none">
+                <line x1="300" y1="130" x2="75" y2="173" marker-start="url(#d2)"/>
+                <line x1="330" y1="130" x2="217" y2="188" marker-start="url(#d2)"/>
+                <line x1="360" y1="130" x2="362" y2="173" marker-start="url(#d2)"/>
+                <line x1="390" y1="130" x2="507" y2="173" marker-start="url(#d2)"/>
+                <line x1="420" y1="130" x2="650" y2="173" marker-start="url(#d2)"/>
+                <line x1="280" y1="235" x2="298" y2="235" marker-end="url(#a2)"/>
+                <line x1="445" y1="235" x2="427" y2="235" marker-end="url(#a2)"/>
+                <path d="M425,262 C470,292 560,292 600,272" marker-end="url(#a2)"/>
+            </g>
+            <text x="510" y="296" font-size="9.5" text-anchor="middle">1 trainer per course</text>
+        </svg>
+        <figcaption>Figure 3 - Class diagram of the model</figcaption>
+    </figure>
+</div>
+
+<div class="section">
+    <h2>4.2 How a request is processed</h2>
+    <p>Figure 4 shows what happens when a student logs in. Every other page in the system works the same way:
+        the browser sends a request, the servlet does the work and the JSP builds the HTML.</p>
+    <figure>
+        <svg viewBox="0 0 720 360" width="660" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#333"/></marker></defs>
+            <g font-size="11.5" font-weight="bold" text-anchor="middle">
+                <rect x="10" y="8" width="110" height="30" rx="5" fill="#fff" stroke="#444"/><text x="65" y="28">Browser</text>
+                <rect x="160" y="8" width="120" height="30" rx="5" fill="#e0e7ff" stroke="#4338ca"/><text x="220" y="28">LoginServlet</text>
+                <rect x="320" y="8" width="110" height="30" rx="5" fill="#dcfce7" stroke="#15803d"/><text x="375" y="28">DataStore</text>
+                <rect x="460" y="8" width="110" height="30" rx="5" fill="#fef3c7" stroke="#b45309"/><text x="515" y="28">HttpSession</text>
+                <rect x="595" y="8" width="115" height="30" rx="5" fill="#fce7f3" stroke="#be185d"/><text x="652" y="28">Dashboard</text>
+            </g>
+            <g stroke="#999" stroke-dasharray="4,4"><line x1="65" y1="38" x2="65" y2="350"/><line x1="220" y1="38" x2="220" y2="350"/>
+                <line x1="375" y1="38" x2="375" y2="350"/><line x1="515" y1="38" x2="515" y2="350"/><line x1="652" y1="38" x2="652" y2="350"/></g>
+            <g stroke="#333" stroke-width="1.3" marker-end="url(#a3)">
+                <line x1="65" y1="70" x2="217" y2="70"/>
+                <line x1="220" y1="105" x2="372" y2="105"/>
+                <line x1="375" y1="135" x2="223" y2="135" stroke-dasharray="5,3"/>
+                <line x1="220" y1="170" x2="512" y2="170"/>
+                <line x1="220" y1="205" x2="512" y2="205"/>
+                <line x1="220" y1="240" x2="68" y2="240" stroke-dasharray="5,3"/>
+                <line x1="65" y1="280" x2="649" y2="280"/>
+                <line x1="652" y1="325" x2="68" y2="325" stroke-dasharray="5,3"/>
+            </g>
+            <g font-size="10.5">
+                <text x="70" y="64">1. POST /login (username, password)</text>
+                <text x="226" y="99">2. login(usernameOrEmail, password)</text>
+                <text x="226" y="129">3. returns User (or null)</text>
+                <text x="226" y="164">4. invalidate() old session (stop session fixation)</text>
+                <text x="226" y="199">5. new session, setAttribute("user", user)</text>
+                <text x="72" y="234">6. 302 redirect + Set-Cookie: JSESSIONID</text>
+                <text x="70" y="274">7. GET /student/dashboard (cookie sent) - passes through AuthFilter</text>
+                <text x="72" y="319">8. servlet forwards to student-dashboard.jsp, HTML returned</text>
+            </g>
+        </svg>
+        <figcaption>Figure 4 - Login request flow</figcaption>
+    </figure>
+    <p>I used the <b>Post / Redirect / Get</b> idea after login, logout and registration. The servlet sends a redirect
+        instead of showing the page directly, so if the user refreshes the page the form is not sent again.</p>
+</div>
+
+<!-- ======================= 5 ======================= -->
+<div class="section">
+    <h1>5. Web Application Structure</h1>
+    <h2>5.1 Directory structure</h2>
+    <p>The project follows the standard Maven web application layout. Java code is in <code>src/main/java</code>
+        and the web content is in <code>src/main/webapp</code>. I put the private JSP pages inside
+        <code>WEB-INF/views</code>. Files inside <code>WEB-INF</code> cannot be opened directly from the browser,
+        so these pages can only be shown through a servlet, after the filter has checked the user.</p>
+<pre>SkillHub/
+├── pom.xml                                  Maven build file (packaging = war)
+└── src/main/
+    ├── java/com/maleesha/skillhub/
+    │   ├── Main.java                        starts embedded Tomcat for running in IntelliJ
+    │   ├── model/      User, Trainer, Course, Enrolment, Attendance, DataStore
+    │   ├── listener/   AppContextListener, SessionListener
+    │   ├── filter/     AuthFilter
+    │   ├── util/       Validator (input validation rules)
+    │   └── servlet/    LoginServlet, LogoutServlet, RegisterServlet,
+    │                   StudentDashboardServlet, CourseServlet, AdminServlet,
+    │                   AttendanceServlet, TrainerServlet, ManageCourseServlet
+    └── webapp/
+        ├── index.jsp, login.jsp, register.jsp, error.jsp     public pages
+        ├── css/style.css     js/app.js     img/logo.svg
+        └── WEB-INF/
+            ├── web.xml                      deployment descriptor
+            └── views/                       private pages (only through servlets)
+                header.jsp, student-dashboard.jsp, courses.jsp, admin-dashboard.jsp,
+                trainers.jsp, manage-courses.jsp, attendance.jsp</pre>
+
+    <h2>5.2 URL design</h2>
+    <p>I grouped the URLs by role. All student pages start with <code>/student/</code> and all admin pages start
+        with <code>/admin/</code>. Because of this, one filter mapping per group is enough to protect every page.</p>
+    <table class="short">
+        <tr><th>Group</th><th>URLs</th><th>Who can open</th></tr>
+        <tr><td>Public</td><td><code>/</code>, <code>/login</code>, <code>/register</code>, <code>/logout</code></td><td>Everyone</td></tr>
+        <tr><td>Student</td><td><code>/student/dashboard</code>, <code>/student/courses</code></td><td>Logged in students</td></tr>
+        <tr><td>Admin</td><td><code>/admin/dashboard</code>, <code>/admin/trainers</code>, <code>/admin/courses</code>, <code>/admin/attendance</code></td><td>Logged in admin</td></tr>
+    </table>
+
+    <h2>5.3 Deployment architecture</h2>
+    <p>Maven builds the project into one file, <code>SkillHub.war</code>. The WAR file is copied into the
+        <code>webapps</code> folder of Tomcat. Tomcat unpacks it, reads <code>web.xml</code>, starts the
+        listeners and serves the application at <code>/SkillHub</code>.</p>
+    <figure>
+        <svg viewBox="0 0 720 150" width="660" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="a4" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444"/></marker></defs>
+            <g font-size="11" text-anchor="middle">
+                <rect x="5" y="40" width="120" height="65" rx="8" fill="#fff" stroke="#444"/>
+                <text x="65" y="65" font-weight="bold">Source code</text><text x="65" y="82">Java + JSP</text><text x="65" y="96">+ web.xml</text>
+                <rect x="160" y="40" width="120" height="65" rx="8" fill="#e0e7ff" stroke="#4338ca"/>
+                <text x="220" y="65" font-weight="bold">Maven</text><text x="220" y="82">mvn clean package</text>
+                <rect x="315" y="40" width="110" height="65" rx="8" fill="#fef3c7" stroke="#b45309"/>
+                <text x="370" y="68" font-weight="bold">SkillHub.war</text><text x="370" y="85">(target folder)</text>
+                <rect x="460" y="20" width="150" height="105" rx="8" fill="#f8f9ff" stroke="#6366f1"/>
+                <text x="535" y="42" font-weight="bold">Tomcat 10.1</text>
+                <text x="535" y="62">webapps/SkillHub.war</text><text x="535" y="80">unpacked + web.xml read</text>
+                <text x="535" y="98">listeners start</text><text x="535" y="114">port 8080</text>
+                <rect x="640" y="40" width="75" height="65" rx="8" fill="#fff" stroke="#444"/>
+                <text x="677" y="68" font-weight="bold">Browser</text><text x="677" y="85">/SkillHub/</text>
+            </g>
+            <g stroke="#444" stroke-width="1.4" marker-end="url(#a4)">
+                <line x1="125" y1="72" x2="157" y2="72"/><line x1="280" y1="72" x2="312" y2="72"/>
+                <line x1="425" y1="72" x2="457" y2="72"/><line x1="610" y1="72" x2="637" y2="72"/>
+            </g>
+            <text x="441" y="64" font-size="9" text-anchor="middle">copy</text>
+        </svg>
+        <figcaption>Figure 5 - Deployment architecture</figcaption>
+    </figure>
+    <p>The Servlet API, JSP API and Tomcat libraries are marked as <code>provided</code> or left out of the WAR,
+        because Tomcat already has them. Only the JSTL library is packed inside <code>WEB-INF/lib</code>.</p>
+</div>
+
+<!-- ======================= 6 ======================= -->
+<div class="section">
+    <h1>6. Servlet Development</h1>
+    <p>The application has <b>9 servlets</b>. All of them extend <code>HttpServlet</code> and are registered in
+        <code>web.xml</code> with a <code>&lt;servlet&gt;</code> and a <code>&lt;servlet-mapping&gt;</code>.
+        <code>doGet()</code> is used to show a page and <code>doPost()</code> is used to process a form.</p>
+    <table>
+        <tr><th style="width:23%">Servlet</th><th style="width:19%">URL</th><th>What it does</th></tr>
+        <tr><td>LoginServlet</td><td>/login</td><td>GET shows the login page. POST checks the username or email and the password, creates a new session, sets the "remember me" cookie and redirects to the correct dashboard.</td></tr>
+        <tr><td>LogoutServlet</td><td>/logout</td><td>Calls <code>session.invalidate()</code> and redirects to the login page.</td></tr>
+        <tr><td>RegisterServlet</td><td>/register</td><td>GET shows the form. POST validates all fields, checks that the username and email are not taken and adds the new student.</td></tr>
+        <tr><td>StudentDashboardServlet</td><td>/student/dashboard</td><td>Gets the student's enrolments and attendance and works out the attendance rate.</td></tr>
+        <tr><td>CourseServlet</td><td>/student/courses</td><td>GET shows all courses and marks the ones the student has already joined. POST enrols the student in a course.</td></tr>
+        <tr><td>AdminServlet</td><td>/admin/dashboard</td><td>Shows the counts (students, courses, trainers, active sessions) and the student list. POST removes a student.</td></tr>
+        <tr><td>TrainerServlet</td><td>/admin/trainers</td><td>Full CRUD for trainers. POST uses <code>action=add | update | delete</code>. <code>?edit=id</code> fills the form for editing.</td></tr>
+        <tr><td>ManageCourseServlet</td><td>/admin/courses</td><td>Full CRUD for courses, with a drop-down list to choose the trainer.</td></tr>
+        <tr><td>AttendanceServlet</td><td>/admin/attendance</td><td>GET loads only the students enrolled in the chosen course. POST saves a present / absent record after checking it.</td></tr>
+    </table>
+
+    <h2>6.1 Servlet life cycle</h2>
+    <p>Tomcat controls the life cycle of every servlet:</p>
+    <ol>
+        <li><b>Loading and creating:</b> Tomcat loads the class and creates <b>one</b> object of the servlet. Normally this
+            happens on the first request, but <code>LoginServlet</code> has <code>&lt;load-on-startup&gt;1&lt;/load-on-startup&gt;</code>,
+            so it is created when the application starts.</li>
+        <li><b>init():</b> called only once. In <code>LoginServlet.init()</code> I read the servlet's own settings
+            (<code>sessionTimeoutMinutes</code> and <code>rememberMeDays</code>) using <code>ServletConfig</code>.</li>
+        <li><b>service():</b> called for every request, each on its own thread. It calls <code>doGet()</code> or
+            <code>doPost()</code> based on the HTTP method.</li>
+        <li><b>destroy():</b> called once when the application stops.</li>
+    </ol>
+    <p>Since one servlet object handles many requests at the same time, I did not keep any user data in servlet
+        fields. User data is always kept in the request or the session. The only fields are the settings read in
+        <code>init()</code>, and they never change.</p>
+
+    <h2>6.2 Validation in servlets</h2>
+    <p>HTML attributes like <code>required</code> and <code>pattern</code> help the user, but they can easily be
+        bypassed, so every servlet checks its input again on the server. I put all the rules in one class,
+        <code>util/Validator</code>, so the same rules are used everywhere. For example it checks the format of
+        names, usernames, emails and course durations, the password strength, that ids are real numbers and that
+        dates are real dates. The servlets also check business rules, such as no duplicate emails and no
+        attendance for a student who is not enrolled. If something is wrong, the servlet puts an
+        <code>error</code> message in request scope and forwards back to the same page.</p>
+    <p>Example from <code>TrainerServlet</code>:</p>
+<pre>if (name.isEmpty() || email.isEmpty() || specialisation.isEmpty()) {
+    error = "Please fill all trainer details";
+} else if (!Validator.isPersonName(name)) {
+    error = "Name can only contain letters, spaces, dots, apostrophes and dashes (2-60 characters)";
+} else if (!Validator.isEmail(email)) {
+    error = "Please enter a valid email address";
+} else if (sameEmail != null &amp;&amp; sameEmail.getId() != id) {
+    error = "Another trainer already uses this email";
+}</pre>
+</div>
+
+<!-- ======================= 7 ======================= -->
+<div class="section">
+    <h1>7. JSP Development</h1>
+    <p>The application has <b>11 JSP pages</b>. I did not write Java code (scriptlets) inside the JSP pages.
+        I used <b>Expression Language</b> (<code>${...}</code>) to read the attributes and <b>JSTL</b> tags
+        (<code>c:forEach</code>, <code>c:if</code>, <code>c:choose</code>, <code>c:out</code>) for loops and conditions.
+        This keeps the pages clean and keeps the logic in the servlets.</p>
+    <table>
+        <tr><th style="width:26%">JSP page</th><th style="width:16%">Location</th><th>Purpose</th></tr>
+        <tr><td>index.jsp</td><td>public</td><td>Home page with a short introduction and links to log in or register.</td></tr>
+        <tr><td>login.jsp</td><td>public</td><td>Login form (username or email, password, remember me).</td></tr>
+        <tr><td>register.jsp</td><td>public</td><td>Registration form with confirm password and help text.</td></tr>
+        <tr><td>error.jsp</td><td>public</td><td>One friendly error page for 403, 404 and 500 errors.</td></tr>
+        <tr><td>header.jsp</td><td>WEB-INF/views</td><td>Sidebar menu shared by all portal pages, added with <code>&lt;jsp:include&gt;</code>.</td></tr>
+        <tr><td>student-dashboard.jsp</td><td>WEB-INF/views</td><td>Student's courses, attendance history and attendance rate.</td></tr>
+        <tr><td>courses.jsp</td><td>WEB-INF/views</td><td>Course catalogue with trainer and an "Enrol now" button.</td></tr>
+        <tr><td>admin-dashboard.jsp</td><td>WEB-INF/views</td><td>Counts and the list of registered students.</td></tr>
+        <tr><td>trainers.jsp</td><td>WEB-INF/views</td><td>Add / edit trainer form and trainer table.</td></tr>
+        <tr><td>manage-courses.jsp</td><td>WEB-INF/views</td><td>Add / edit course form and course table.</td></tr>
+        <tr><td>attendance.jsp</td><td>WEB-INF/views</td><td>Pick a course, then a student, date and status; plus all records.</td></tr>
+    </table>
+
+    <h2>7.1 Reusing the menu</h2>
+    <p>The sidebar is written only once in <code>header.jsp</code> and added to every portal page. A parameter tells
+        it which menu item to highlight:</p>
+<pre>&lt;jsp:include page="header.jsp"&gt;
+    &lt;jsp:param name="active" value="trainers"/&gt;
+&lt;/jsp:include&gt;</pre>
+
+    <h2>7.2 Showing data safely</h2>
+    <p>All text that comes from users (names, emails, messages, dates) is printed with <code>&lt;c:out&gt;</code>.
+        This tag escapes characters like <code>&lt;</code> and <code>&gt;</code>, so if someone types HTML or a
+        <code>&lt;script&gt;</code> into a form it is shown as plain text and does not run. This stops
+        Cross-Site Scripting (XSS).</p>
+<pre>&lt;c:forEach var="t" items="${trainers}"&gt;
+    &lt;tr&gt;
+        &lt;td&gt;&lt;c:out value="${t.name}"/&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;c:out value="${t.email}"/&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/c:forEach&gt;</pre>
+
+    <h2>7.3 User experience</h2>
+    <p>To make the pages easier to use I added a small plain JavaScript file (<code>js/app.js</code>). It shows a
+        confirmation box before delete, remove, enrol and sign out, shows success messages as small pop-ups
+        (toasts), adds a show / hide button to password fields and shows a loading spinner on buttons while a form
+        is being sent. The application still works if JavaScript is turned off, because all the real checks are done
+        in the servlets.</p>
+</div>
+
+<!-- ======================= 8 ======================= -->
+<div class="section">
+    <h1>8. Web Container Features</h1>
+
+    <h2>8.1 ServletContext (application scope)</h2>
+    <p>There is only one <code>ServletContext</code> for the whole application, and all users share it. Since I
+        cannot use a database, I keep the <code>DataStore</code> object in it. This works like a shared in-memory
+        database for all servlets.</p>
+    <ul>
+        <li><code>store</code> - the <code>DataStore</code> with all users, trainers, courses, enrolments and attendance.</li>
+        <li><code>activeUsers</code> - number of active sessions, updated by the <code>SessionListener</code>.</li>
+        <li><code>academyName</code> - read from a <code>&lt;context-param&gt;</code> in <code>web.xml</code> using <code>context.getInitParameter()</code>.</li>
+    </ul>
+<pre>DataStore store = (DataStore) getServletContext().getAttribute("store");</pre>
+    <p>I also used <b>ServletConfig</b>, which holds settings for one servlet only. <code>LoginServlet</code> reads
+        its <code>&lt;init-param&gt;</code> values (<code>sessionTimeoutMinutes = 30</code>, <code>rememberMeDays = 7</code>)
+        in <code>init()</code>.</p>
+
+    <h2>8.2 RequestDispatcher</h2>
+    <p>Every servlet uses <code>RequestDispatcher.forward()</code> to send the request to its JSP page. With a
+        forward the request object stays the same, so the JSP can read the attributes the servlet set. The browser
+        URL does not change and the private JSPs in <code>WEB-INF</code> stay hidden.</p>
+<pre>request.setAttribute("trainers", store.getTrainers());
+request.getRequestDispatcher("/WEB-INF/views/trainers.jsp").forward(request, response);</pre>
+    <p>The <code>&lt;jsp:include&gt;</code> for the header uses <code>RequestDispatcher.include()</code> in the
+        background. I used <code>sendRedirect()</code> instead of forward only after login, logout and register,
+        because there the browser should go to a new URL.</p>
+
+    <h2>8.3 Listeners</h2>
+    <table class="short">
+        <tr><th style="width:25%">Listener</th><th style="width:25%">Type</th><th>What it does</th></tr>
+        <tr><td>AppContextListener</td><td>ServletContextListener</td><td><code>contextInitialized()</code> runs once when the app starts. It creates the <code>DataStore</code>, adds sample users, trainers and courses, and saves the store, <code>activeUsers</code> and <code>academyName</code> in the ServletContext. <code>contextDestroyed()</code> prints a message when the app stops.</td></tr>
+        <tr><td>SessionListener</td><td>HttpSessionListener</td><td><code>sessionCreated()</code> adds 1 and <code>sessionDestroyed()</code> takes away 1 from <code>activeUsers</code>. The admin dashboard shows this number.</td></tr>
+    </table>
+
+    <h2>8.4 Filter</h2>
+    <p><code>AuthFilter</code> is mapped to <code>/student/*</code> and <code>/admin/*</code>. It runs before the
+        servlets and checks the login and the role. It is explained in section 10.</p>
+
+    <h2>8.5 Attribute scopes</h2>
+    <table class="short">
+        <tr><th style="width:16%">Scope</th><th style="width:30%">Object</th><th>Used for</th></tr>
+        <tr><td>Application</td><td>ServletContext</td><td><code>store</code>, <code>activeUsers</code>, <code>academyName</code> - shared by everyone while the app runs.</td></tr>
+        <tr><td>Session</td><td>HttpSession</td><td><code>user</code> - the logged in user, kept until logout or timeout.</td></tr>
+        <tr><td>Request</td><td>HttpServletRequest</td><td>Lists for the page (<code>courses</code>, <code>trainers</code> ...), <code>error</code> and <code>message</code>. They only live for one request.</td></tr>
+        <tr><td>Page</td><td>PageContext</td><td><code>ctx</code> (the context path), set with <code>&lt;c:set&gt;</code> inside each JSP.</td></tr>
+    </table>
+    <p>I always chose the smallest scope that works. For example error messages go in request scope, so they are
+        shown once and then they are gone.</p>
+</div>
+
+<!-- ======================= 9 ======================= -->
+<div class="section">
+    <h1>9. Session Management</h1>
+    <p>HTTP does not remember users between requests, so the application uses an <code>HttpSession</code> to
+        remember who is logged in.</p>
+
+    <h2>9.1 Login session</h2>
+    <ul>
+        <li>When the login is correct, the old session is <b>invalidated</b> first and a new session is created. This
+            gives the user a new session id and stops <b>session fixation</b> attacks.</li>
+        <li>The <code>User</code> object is saved with <code>session.setAttribute("user", user)</code>. The filter and
+            the servlets read it from there.</li>
+        <li>The session timeout is set to 30 minutes in <code>web.xml</code> (<code>&lt;session-timeout&gt;</code>)
+            and also with <code>setMaxInactiveInterval()</code> using the value from <code>ServletConfig</code>.</li>
+        <li>On logout, <code>session.invalidate()</code> removes the session and all its data.</li>
+    </ul>
+
+    <figure>
+        <svg viewBox="0 0 720 120" width="660" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="a5" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444"/></marker></defs>
+            <g font-size="11" text-anchor="middle">
+                <rect x="5" y="30" width="120" height="55" rx="8" fill="#fff" stroke="#444"/><text x="65" y="54" font-weight="bold">Correct login</text><text x="65" y="71">POST /login</text>
+                <rect x="155" y="30" width="135" height="55" rx="8" fill="#fef3c7" stroke="#b45309"/><text x="222" y="54" font-weight="bold">Old session</text><text x="222" y="71">invalidate()</text>
+                <rect x="320" y="30" width="140" height="55" rx="8" fill="#dcfce7" stroke="#15803d"/><text x="390" y="54" font-weight="bold">New session</text><text x="390" y="71">user attribute saved</text>
+                <rect x="490" y="30" width="105" height="55" rx="8" fill="#e0e7ff" stroke="#4338ca"/><text x="542" y="54" font-weight="bold">Using portal</text><text x="542" y="71">JSESSIONID cookie</text>
+                <rect x="625" y="10" width="90" height="40" rx="8" fill="#fee2e2" stroke="#b91c1c"/><text x="670" y="34">Logout</text>
+                <rect x="625" y="65" width="90" height="40" rx="8" fill="#fee2e2" stroke="#b91c1c"/><text x="670" y="83">30 min idle</text><text x="670" y="97">timeout</text>
+            </g>
+            <g stroke="#444" stroke-width="1.4" marker-end="url(#a5)">
+                <line x1="125" y1="57" x2="152" y2="57"/><line x1="290" y1="57" x2="317" y2="57"/>
+                <line x1="460" y1="57" x2="487" y2="57"/><line x1="595" y1="50" x2="622" y2="32"/><line x1="595" y1="65" x2="622" y2="84"/>
+            </g>
+        </svg>
+        <figcaption>Figure 6 - Session life cycle (SessionListener counts every create and destroy)</figcaption>
+    </figure>
+
+    <h2>9.2 Session tracking</h2>
+    <table class="short">
+        <tr><th style="width:26%">Method</th><th>How it is used</th></tr>
+        <tr><td>Cookie (JSESSIONID)</td><td>The main way. Tomcat sends the session id in a cookie. In <code>web.xml</code> I set the tracking mode to <code>COOKIE</code> and made the cookie <code>http-only</code>, so JavaScript cannot read it.</td></tr>
+        <tr><td>Custom cookie</td><td>The "Remember me" cookie <code>rememberUser</code> keeps only the username for 7 days, so it is already typed on the login page next time. The password is never saved.</td></tr>
+        <tr><td>URL rewriting</td><td><code>response.encodeRedirectURL()</code> is used in <code>LoginServlet</code>. It adds the session id to the URL if cookies cannot be used. Because the tracking mode is COOKIE, the id does not appear in the URL, which is safer.</td></tr>
+        <tr><td>Hidden form fields</td><td>Forms send hidden values like <code>action</code> and <code>id</code> (for example <code>action=update</code>, <code>id=2</code>) so the servlet knows what to do.</td></tr>
+    </table>
+    <p>I chose cookies as the tracking mode because a session id inside the URL can be leaked through browser
+        history, bookmarks or shared links.</p>
+</div>
+
+<!-- ======================= 10 ======================= -->
+<div class="section">
+    <h1>10. Security Implementation</h1>
+
+    <h2>10.1 Authentication</h2>
+    <p>Users prove who they are with a username or email and a password. <code>DataStore.login()</code> checks
+        the details. If there is an <code>@</code> in the value it looks for the email, otherwise it looks for the
+        username. When the login is wrong the message is always "Invalid username / email or password", so an
+        attacker cannot find out which part was wrong.</p>
+
+    <h2>10.2 Authorisation with AuthFilter</h2>
+    <p>The filter protects every page under <code>/student/*</code> and <code>/admin/*</code>. Figure 7 shows how it decides.</p>
+    <figure>
+        <svg viewBox="0 0 720 250" width="640" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="a6" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444"/></marker></defs>
+            <g font-size="11" text-anchor="middle">
+                <rect x="10" y="100" width="120" height="50" rx="8" fill="#fff" stroke="#444"/><text x="70" y="121" font-weight="bold">Request</text><text x="70" y="137">/student/* or /admin/*</text>
+                <polygon points="230,80 300,125 230,170 160,125" fill="#fef3c7" stroke="#b45309"/><text x="230" y="121">"user" in</text><text x="230" y="135">session?</text>
+                <polygon points="400,80 480,125 400,170 320,125" fill="#fef3c7" stroke="#b45309"/><text x="400" y="121">role matches</text><text x="400" y="135">the area?</text>
+                <rect x="530" y="100" width="180" height="50" rx="8" fill="#dcfce7" stroke="#15803d"/><text x="620" y="121" font-weight="bold">chain.doFilter()</text><text x="620" y="137">servlet runs</text>
+                <rect x="160" y="200" width="140" height="42" rx="8" fill="#fee2e2" stroke="#b91c1c"/><text x="230" y="218" font-weight="bold">Redirect</text><text x="230" y="233">to /login</text>
+                <rect x="330" y="200" width="140" height="42" rx="8" fill="#fee2e2" stroke="#b91c1c"/><text x="400" y="218" font-weight="bold">403 Forbidden</text><text x="400" y="233">error.jsp</text>
+                <rect x="190" y="10" width="340" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+                <text x="360" y="28" font-size="10">Also sets Cache-Control: no-cache, no-store</text><text x="360" y="44" font-size="10">so the Back button cannot show a page after logout</text>
+            </g>
+            <g stroke="#444" stroke-width="1.4" marker-end="url(#a6)">
+                <line x1="130" y1="125" x2="157" y2="125"/><line x1="300" y1="125" x2="317" y2="125"/><line x1="480" y1="125" x2="527" y2="125"/>
+                <line x1="230" y1="170" x2="230" y2="197"/><line x1="400" y1="170" x2="400" y2="197"/>
+            </g>
+            <g font-size="10" font-weight="bold"><text x="305" y="118">Yes</text><text x="490" y="118">Yes</text><text x="238" y="188">No</text><text x="408" y="188">No</text></g>
+        </svg>
+        <figcaption>Figure 7 - AuthFilter decision flow</figcaption>
+    </figure>
+    <p>So a guest is sent to the login page, a student who opens an admin URL gets <b>403 Forbidden</b>, and the
+        admin cannot open student pages either.</p>
+
+    <h2>10.3 Security configuration</h2>
+    <ul>
+        <li><b>security-constraint in web.xml:</b> the application only needs GET and POST, so all other HTTP methods
+            (PUT, DELETE, TRACE ...) are blocked for every URL with an empty <code>&lt;auth-constraint/&gt;</code>.</li>
+        <li><b>Hidden JSP pages:</b> private JSPs are inside <code>WEB-INF</code>, so they cannot be opened directly.</li>
+        <li><b>Secure cookies:</b> the session cookie and the remember me cookie are <code>HttpOnly</code>.</li>
+        <li><b>Session fixation:</b> a new session is created after login.</li>
+        <li><b>Error pages:</b> 403, 404 and 500 errors show <code>error.jsp</code> instead of a server error with technical details.</li>
+        <li><b>Input validation and XSS protection:</b> every input is checked on the server with <code>Validator</code>
+            and all output is escaped with <code>&lt;c:out&gt;</code> (sections 6.2 and 7.2).</li>
+        <li><b>Safe actions:</b> anything that changes data (enrol, delete, remove, attendance) uses POST, not a link.
+            The admin account cannot be removed using the "remove student" action.</li>
+        <li><b>Thread safety:</b> <code>DataStore</code> methods are <code>synchronized</code>, and registration checks and
+            saves in one step, so two people cannot take the same username at the same moment.</li>
+    </ul>
+</div>
+
+<!-- ======================= 11 ======================= -->
+<div class="section">
+    <h1>11. Deployment and Testing</h1>
+    <h2>11.1 Deployment process</h2>
+    <ol>
+        <li>Install JDK 17 and Apache Tomcat 10.1.</li>
+        <li>Build the WAR file in IntelliJ (Maven &rarr; Lifecycle &rarr; <code>package</code>) or with <code>mvn clean package</code>.
+            This creates <code>target/SkillHub.war</code>.</li>
+        <li>Copy <code>SkillHub.war</code> into the <code>webapps</code> folder of Tomcat.</li>
+        <li>Start Tomcat with <code>bin/startup.bat</code>. Tomcat unpacks the WAR and starts the application.</li>
+        <li>Open <code>http://localhost:8080/SkillHub/</code> in a browser.</li>
+    </ol>
+    <p>For development I also added a small <code>Main</code> class that starts an embedded Tomcat 10.1 from
+        IntelliJ, so I could test changes quickly without copying the WAR every time. <code>Main</code> is not
+        included in the WAR file.</p>
+    <p>The server log below shows the application starting. The <code>SkillHub started</code> line is printed by
+        <code>AppContextListener</code>, and the <code>Session created / destroyed</code> lines come from
+        <code>SessionListener</code>.</p>
+<pre>INFO: Starting Servlet engine: [Apache Tomcat/10.1.34]
+SkillHub started: SkillHub Training Academy
+INFO: Starting ProtocolHandler ["http-nio-8081"]
+SkillHub is running at http://localhost:8081/SkillHub/
+Session created: 7B8402B612E28173604A880AFB198C3F
+Session destroyed: 7B8402B612E28173604A880AFB198C3F</pre>
+
+    <div class="two">
+        <figure><img src="screenshots/01-home.png" alt=""><figcaption>Figure 8 - Home page of the deployed application</figcaption></figure>
+        <figure><img src="screenshots/05-student-dashboard.png" alt=""><figcaption>Figure 9 - Student dashboard after login</figcaption></figure>
+    </div>
+</div>
+
+<div class="section">
+    <h2>11.2 Test results</h2>
+    <p>I tested the application by hand in the browser and also sent some requests with <code>curl</code> to
+        check the security settings. All tests passed.</p>
+    <table>
+        <tr><th style="width:6%">No</th><th style="width:36%">Test</th><th>Expected result</th><th style="width:8%">Result</th></tr>
+        <tr><td>1</td><td>Log in as student with username</td><td>Student dashboard opens</td><td class="pass">Pass</td></tr>
+        <tr><td>2</td><td>Log in as student with email (kamal@gmail.com)</td><td>Student dashboard opens</td><td class="pass">Pass</td></tr>
+        <tr><td>3</td><td>Log in with a wrong password</td><td>"Invalid username / email or password"</td><td class="pass">Pass</td></tr>
+        <tr><td>4</td><td>Register with a bad name, a username with a space and a bad email</td><td>Error message, account not created</td><td class="pass">Pass</td></tr>
+        <tr><td>5</td><td>Register with a username or email that is already used</td><td>"Username already exists" / "An account with this email already exists"</td><td class="pass">Pass</td></tr>
+        <tr><td>6</td><td>Register with correct details</td><td>Redirect to login with a success message</td><td class="pass">Pass</td></tr>
+        <tr><td>7</td><td>Enrol in a course</td><td>Confirmation box, then course shows as "Enrolled"</td><td class="pass">Pass</td></tr>
+        <tr><td>8</td><td>Open <code>/admin/dashboard</code> without logging in</td><td>302 redirect to <code>/login</code></td><td class="pass">Pass</td></tr>
+        <tr><td>9</td><td>Student opens <code>/admin/dashboard</code></td><td>403 Forbidden page</td><td class="pass">Pass</td></tr>
+        <tr><td>10</td><td>Log out and press the Back button</td><td>Redirected to login, no cached page</td><td class="pass">Pass</td></tr>
+        <tr><td>11</td><td>Admin adds, edits and deletes a trainer</td><td>Table updates with a success message</td><td class="pass">Pass</td></tr>
+        <tr><td>12</td><td>Delete a trainer who still teaches a course</td><td>Error, trainer not deleted</td><td class="pass">Pass</td></tr>
+        <tr><td>13</td><td>Add a course with a duration like "abc"</td><td>Error about duration format</td><td class="pass">Pass</td></tr>
+        <tr><td>14</td><td>Mark attendance with a future date or an impossible date (2026-02-30)</td><td>Error, record not saved</td><td class="pass">Pass</td></tr>
+        <tr><td>15</td><td>Mark attendance twice for the same student, course and date</td><td>Error about duplicate record</td><td class="pass">Pass</td></tr>
+        <tr><td>16</td><td>Type <code>&lt;script&gt;</code> into a form field</td><td>Rejected or shown as plain text, never runs</td><td class="pass">Pass</td></tr>
+        <tr><td>17</td><td><code>curl -X PUT /login</code> and <code>curl -X DELETE /admin/courses</code></td><td>403 (blocked by security-constraint)</td><td class="pass">Pass</td></tr>
+        <tr><td>18</td><td>Open <code>/WEB-INF/web.xml</code> or a JSP in <code>WEB-INF</code> directly</td><td>404, file cannot be reached</td><td class="pass">Pass</td></tr>
+        <tr><td>19</td><td>Check the cookies after login</td><td>New JSESSIONID with <code>HttpOnly</code></td><td class="pass">Pass</td></tr>
+        <tr><td>20</td><td>Open a page that does not exist</td><td>Friendly 404 page</td><td class="pass">Pass</td></tr>
+    </table>
+    <p>Output of the security tests with curl:</p>
+<pre>PUT /login                          -> 403
+DELETE /admin/courses               -> 403
+GET /admin/dashboard (no login)     -> 302 http://localhost:8081/SkillHub/login
+GET /WEB-INF/web.xml                -> 404
+GET /WEB-INF/views/trainers.jsp     -> 404
+Set-Cookie: JSESSIONID=BF0926A9CA5769C84E76E65043BCF9FE; Path=/SkillHub; HttpOnly</pre>
+    <p>Screenshots for the main tests are in Appendix C.</p>
+</div>
+
+<!-- ======================= 12 ======================= -->
+<div class="section">
+    <h1>12. Operational Maintenance</h1>
+    <h2>12.1 Maintenance</h2>
+    <ul>
+        <li>The code is split into packages (model, servlet, filter, listener, util), so it is easy to find and change things.</li>
+        <li>Settings like the academy name, session timeout and remember me days are in <code>web.xml</code>, so they can be changed without changing Java code.</li>
+        <li>All validation rules are in one class (<code>Validator</code>), so a rule only has to be changed in one place.</li>
+        <li>The README file explains how to build, deploy and log in with the sample accounts.</li>
+        <li>Because data is in memory, it is lost on restart. Before going live, the data should be moved to a database and backed up regularly.</li>
+    </ul>
+
+    <h2>12.2 Security</h2>
+    <ul>
+        <li>Hash passwords with BCrypt instead of saving plain text.</li>
+        <li>Run the site on HTTPS and mark cookies as <code>Secure</code>.</li>
+        <li>Add CSRF tokens to all forms and limit the number of wrong login attempts.</li>
+        <li>Keep Tomcat and Java updated with the latest security patches.</li>
+    </ul>
+
+    <h2>12.3 Scalability</h2>
+    <p>Right now the data is kept in the memory of one server, so the application can only run on one Tomcat
+        server and the amount of data is limited by the server memory. To support more users the academy can:</p>
+    <ul>
+        <li>Move the data to a database such as MySQL, using a DAO layer, so data is kept safely and many servers can share it.</li>
+        <li>Run several Tomcat servers behind a load balancer, with sticky sessions or shared session storage.</li>
+        <li>Add paging to long tables like students and attendance records.</li>
+    </ul>
+
+    <h2>12.4 Future improvements</h2>
+    <ul>
+        <li>Trainer logins so trainers can mark attendance for their own courses.</li>
+        <li>Password reset and email notifications.</li>
+        <li>Course fees, online payments, seat limits and start dates.</li>
+        <li>Reports such as attendance per course, and downloadable certificates.</li>
+    </ul>
+</div>
+
+<!-- ======================= 13 ======================= -->
+<div class="section">
+    <h1>13. Conclusion</h1>
+    <p>In this project I built the SkillHub Training Portal, a working Java EE web application that replaces the
+        academy's manual work for student registration, course enrolment, trainer information and attendance. It
+        was built with Servlets, JSP and JSTL, runs on Apache Tomcat 10.1 and keeps all its data in memory as the
+        scenario asked.</p>
+    <p>The application meets all the minimum requirements of the assignment:</p>
+    <table class="short">
+        <tr><th>Requirement</th><th>What was done</th></tr>
+        <tr><td>Minimum 5 servlets</td><td>9 servlets</td></tr>
+        <tr><td>Minimum 6 JSP pages</td><td>11 JSP pages</td></tr>
+        <tr><td>Login and logout</td><td>LoginServlet (username or email) and LogoutServlet</td></tr>
+        <tr><td>Session management</td><td>HttpSession, 30 minute timeout, new session on login, cookie tracking</td></tr>
+        <tr><td>RequestDispatcher</td><td>forward() in every servlet, include through jsp:include</td></tr>
+        <tr><td>At least 1 listener</td><td>2 listeners (ServletContextListener and HttpSessionListener)</td></tr>
+        <tr><td>web.xml configuration</td><td>Servlets, filter, listeners, context and init params, session config, security constraint, error pages</td></tr>
+        <tr><td>Authentication and authorisation</td><td>Login check plus role checks in AuthFilter</td></tr>
+        <tr><td>WAR deployment</td><td>SkillHub.war deployed on Tomcat 10.1</td></tr>
+    </table>
+    <p>This project helped me understand how a web container works. I learned how Tomcat creates servlets and
+        calls their life cycle methods, why each scope is used, how sessions are tracked with cookies and how a
+        filter can protect many pages from one place. I also learned that client side checks are not enough and
+        that every input has to be checked again on the server. The biggest limit of the system is the in-memory
+        storage, so the next step would be to connect it to a database and add password hashing.</p>
+</div>
+
+<!-- ======================= APPENDICES ======================= -->
+<div class="section newpage appendix">
+    <h1>Appendix A - web.xml</h1>
+    <p>Full deployment descriptor (<code>src/main/webapp/WEB-INF/web.xml</code>).</p>
+<pre>{{file:src/main/webapp/WEB-INF/web.xml}}</pre>
+</div>
+
+<div class="section newpage appendix">
+    <h1>Appendix B - Selected Source Code</h1>
+    <p>The full source code is in the submitted ZIP file. The most important classes are shown here.</p>
+    <h3>B.1 AuthFilter.java</h3>
+<pre>{{file:src/main/java/com/maleesha/skillhub/filter/AuthFilter.java}}</pre>
+    <h3>B.2 LoginServlet.java</h3>
+<pre>{{file:src/main/java/com/maleesha/skillhub/servlet/LoginServlet.java}}</pre>
+    <h3>B.3 LogoutServlet.java</h3>
+<pre>{{file:src/main/java/com/maleesha/skillhub/servlet/LogoutServlet.java}}</pre>
+    <h3>B.4 AppContextListener.java</h3>
+<pre>{{file:src/main/java/com/maleesha/skillhub/listener/AppContextListener.java}}</pre>
+    <h3>B.5 SessionListener.java</h3>
+<pre>{{file:src/main/java/com/maleesha/skillhub/listener/SessionListener.java}}</pre>
+    <h3>B.6 TrainerServlet.java (CRUD example)</h3>
+<pre>{{file:src/main/java/com/maleesha/skillhub/servlet/TrainerServlet.java}}</pre>
+    <h3>B.7 Validator.java</h3>
+<pre>{{file:src/main/java/com/maleesha/skillhub/util/Validator.java}}</pre>
+</div>
+
+<div class="section newpage">
+    <h1>Appendix C - More Screenshots</h1>
+    <div class="two">
+        <figure><img src="screenshots/11-admin-dashboard.png" alt=""><figcaption>C.1 Admin dashboard with active sessions</figcaption></figure>
+        <figure><img src="screenshots/15-attendance.png" alt=""><figcaption>C.2 Marking attendance for an enrolled student</figcaption></figure>
+    </div>
+    <div class="two">
+        <figure><img src="screenshots/02-register-validation.png" alt=""><figcaption>C.3 Validation error on register (test 4)</figcaption></figure>
+        <figure><img src="screenshots/08-forbidden-403.png" alt=""><figcaption>C.4 Student opening an admin page (test 9)</figcaption></figure>
+    </div>
+    <div class="two">
+        <figure><img src="screenshots/04-login-email.png" alt=""><figcaption>C.5 Login with email (test 2)</figcaption></figure>
+        <figure><img src="screenshots/03-login-error.png" alt=""><figcaption>C.6 Wrong password (test 3)</figcaption></figure>
+    </div>
+    <div class="two">
+        <figure><img src="screenshots/06-student-courses.png" alt=""><figcaption>C.7 Course catalogue</figcaption></figure>
+        <figure><img src="screenshots/07-confirm-dialog.png" alt=""><figcaption>C.8 Confirmation before enrolling (test 7)</figcaption></figure>
+    </div>
+    <div class="two">
+        <figure><img src="screenshots/12-trainers.png" alt=""><figcaption>C.9 Manage trainers</figcaption></figure>
+        <figure><img src="screenshots/13-trainer-edit.png" alt=""><figcaption>C.10 Editing a trainer (test 11)</figcaption></figure>
+    </div>
+    <div class="two">
+        <figure><img src="screenshots/14-manage-courses.png" alt=""><figcaption>C.11 Manage courses</figcaption></figure>
+        <figure><img src="screenshots/09-logout.png" alt=""><figcaption>C.12 After logout</figcaption></figure>
+    </div>
+    <div class="two">
+        <figure><img src="screenshots/10-redirect-to-login.png" alt=""><figcaption>C.13 Protected page after logout goes to login (test 10)</figcaption></figure>
+        <figure><img src="screenshots/16-not-found-404.png" alt=""><figcaption>C.14 Custom 404 page (test 20)</figcaption></figure>
+    </div>
+</div>
+
+</body>
+</html>
