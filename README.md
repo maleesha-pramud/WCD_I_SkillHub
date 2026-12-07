@@ -6,13 +6,13 @@ No database is used – all data is kept in memory using Java EE scopes.
 
 ## Login accounts (sample data)
 
-| Role    | Username   | Password   |
-|---------|------------|------------|
-| Admin   | `admin`    | `admin123` |
-| Student | `student1` | `1234`     |
-| Student | `student2` | `1234`     |
+| Role    | Email               | Password   |
+|---------|---------------------|------------|
+| Admin   | `admin@skillhub.lk` | `admin123` |
+| Student | `kamal@gmail.com`   | `1234`     |
+| Student | `nimali@gmail.com`  | `1234`     |
 
-New students can also register from the Register page.
+New students can also register from the Register page. Every account signs in with its email address.
 
 ## Features
 
@@ -85,6 +85,7 @@ src/main/webapp
 - No database: data is stored in memory, so it resets when Tomcat restarts.
 - Passwords are stored in plain text because this is a demo; a real system would hash them.
 - Only one admin account, created at startup.
+- The email address is the login id, so it must be unique (checked case-insensitively).
 - Trainers are managed by the admin (name, email, specialisation); each course has one trainer. Trainers do not log in.
 - Attendance can only be marked for a student who is enrolled in that course.
 - A trainer who still teaches a course cannot be deleted; change the course's trainer first.

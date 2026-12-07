@@ -20,9 +20,9 @@ public class AppContextListener implements ServletContextListener {
         DataStore store = new DataStore();
 
         // sample users
-        store.addUser(new User("admin", "admin123", "System Administrator", "ADMIN"));
-        store.addUser(new User("student1", "1234", "Kamal Perera", "STUDENT"));
-        store.addUser(new User("student2", "1234", "Nimali Silva", "STUDENT"));
+        store.addUser(new User("admin@skillhub.lk", "admin123", "System Administrator", "ADMIN"));
+        store.addUser(new User("kamal@gmail.com", "1234", "Kamal Perera", "STUDENT"));
+        store.addUser(new User("nimali@gmail.com", "1234", "Nimali Silva", "STUDENT"));
 
         // sample trainers
         store.addTrainer("Mr. Saman Kumara", "saman@skillhub.lk", "Software Development");
@@ -35,8 +35,8 @@ public class AppContextListener implements ServletContextListener {
         store.addCourse("Business Communication", store.findTrainer(3), "1 Month");
 
         // sample enrolment + attendance
-        store.enrol("student1", store.findCourse(1));
-        store.addAttendance(new Attendance("student1", store.findCourse(1), "2026-12-01", true));
+        store.enrol("kamal@gmail.com", store.findCourse(1));
+        store.addAttendance(new Attendance("kamal@gmail.com", store.findCourse(1), "2026-12-01", true));
 
         context.setAttribute("store", store);
         context.setAttribute("activeUsers", 0);
