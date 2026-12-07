@@ -28,8 +28,8 @@
             <a class="btn btn-secondary" href="${ctx}/admin/courses">Manage courses</a>
         </div>
 
-        <c:if test="${not empty message}"><div class="alert alert-success">${message}</div></c:if>
-        <c:if test="${not empty error}"><div class="alert alert-error">${error}</div></c:if>
+        <c:if test="${not empty message}"><div class="alert alert-success"><c:out value="${message}"/></div></c:if>
+        <c:if test="${not empty error}"><div class="alert alert-error"><c:out value="${error}"/></div></c:if>
 
         <div class="stats">
             <div class="stat">

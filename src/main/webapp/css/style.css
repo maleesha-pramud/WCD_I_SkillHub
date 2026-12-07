@@ -1068,3 +1068,11 @@ td .badge + .badge { margin-left: 4px; }
 @keyframes spin {
     to { transform: rotate(360deg); }
 }
+
+/* small help text under a form field */
+.hint {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}

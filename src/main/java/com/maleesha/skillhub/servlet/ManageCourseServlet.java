@@ -1,7 +1,9 @@
 package com.maleesha.skillhub.servlet;
 
+import com.maleesha.skillhub.model.Course;
 import com.maleesha.skillhub.model.DataStore;
 import com.maleesha.skillhub.model.Trainer;
+import com.maleesha.skillhub.util.Validator;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -25,7 +27,7 @@ public class ManageCourseServlet extends HttpServlet {
 
         String edit = request.getParameter("edit");
         if (edit != null && request.getAttribute("editCourse") == null) {
-            request.setAttribute("editCourse", store.findCourse(toInt(edit)));
+            request.setAttribute("editCourse", store.findCourse(Validator.toId(edit)));
         }
 
         request.setAttribute("courses", store.getCourses());
@@ -40,7 +42,20 @@ public class ManageCourseServlet extends HttpServlet {
 
         DataStore store = (DataStore) getServletContext().getAttribute("store");
         String action = request.getParameter("action");
-        int id = toInt(request.getParameter("id"));
+        int id = Validator.toId(request.getParameter("id"));
+
+        if (!"add".equals(action) && !"update".equals(action) && !"delete".equals(action)) {
+            request.setAttribute("error", "Unknown action");
+            doGet(request, response);
+            return;
+        }
+
+        // update and delete need an existing course
+        if (!"add".equals(action) && store.findCourse(id) == null) {
+            request.setAttribute("error", "Course not found");
+            doGet(request, response);
+            return;
+        }
 
         if ("delete".equals(action)) {
             store.deleteCourse(id);
@@ -50,35 +65,37 @@ public class ManageCourseServlet extends HttpServlet {
         }
 
         // add or update
-        String name = request.getParameter("name");
-        String duration = request.getParameter("duration");
-        Trainer trainer = store.findTrainer(toInt(request.getParameter("trainerId")));
+        String name = Validator.clean(request.getParameter("name"));
+        String duration = Validator.clean(request.getParameter("duration"));
+        Trainer trainer = store.findTrainer(Validator.toId(request.getParameter("trainerId")));
+        Course sameName = store.findCourseByName(name);
 
-        if (isEmpty(name) || trainer == null || isEmpty(duration)) {
-            request.setAttribute("error", "Please fill all course details");
+        String error = null;
+        if (name.isEmpty() || duration.isEmpty()) {
+            error = "Please fill all course details";
+        } else if (!Validator.isTitle(name)) {
+            error = "Course name must be 2-60 characters (letters, numbers and . , & / ( ) + # ' -)";
+        } else if (trainer == null) {
+            error = "Please select a valid trainer";
+        } else if (!Validator.isDuration(duration)) {
+            error = "Duration must look like \"3 Months\", \"6 Weeks\" or \"10 Days\"";
+        } else if (sameName != null && sameName.getId() != id) {
+            error = "A course with this name already exists";
+        }
+
+        if (error != null) {
+            request.setAttribute("error", error);
             if ("update".equals(action)) {
                 request.setAttribute("editCourse", store.findCourse(id)); // stay in edit mode
             }
         } else if ("update".equals(action)) {
-            store.updateCourse(id, name.trim(), trainer, duration.trim());
+            store.updateCourse(id, name, trainer, duration);
             request.setAttribute("message", "Course updated");
         } else {
-            store.addCourse(name.trim(), trainer, duration.trim());
+            store.addCourse(name, trainer, duration);
             request.setAttribute("message", "Course added successfully");
         }
 
         doGet(request, response);
-    }
-
-    private int toInt(String value) {
-        try {
-            return Integer.parseInt(value);
-        } catch (NumberFormatException e) {
-            return -1;
-        }
-    }
-
-    private boolean isEmpty(String value) {
-        return value == null || value.trim().isEmpty();
     }
 }

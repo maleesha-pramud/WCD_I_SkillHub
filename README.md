@@ -50,6 +50,7 @@ src/main/java/com/maleesha/skillhub
 ├── model      User, Trainer, Course, Enrolment, Attendance, DataStore (in-memory data)
 ├── listener   AppContextListener (loads sample data), SessionListener (counts sessions)
 ├── filter     AuthFilter (authentication + role authorisation)
+├── util       Validator (input validation rules)
 └── servlet    Login, Logout, Register, StudentDashboard, Course, Admin, Attendance,
                Trainer, ManageCourse
 src/main/webapp
@@ -83,6 +84,7 @@ src/main/webapp
 | Authorisation | `AuthFilter` returns 403 if a student opens `/admin/*` or admin opens `/student/*` |
 | Security configuration | `security-constraint` in `web.xml` blocks every HTTP method except GET and POST; http-only cookies; JSPs hidden in `WEB-INF` |
 | Attribute scopes | application (`store`, `activeUsers`), session (`user`), request (lists, messages), page (`ctx` in JSPs) |
+| Input validation | `util/Validator` checks every request parameter on the server (format, length, real dates, ids that exist, no duplicates); forms have matching `maxlength` / `pattern` hints; all user text is printed with `<c:out>` (no XSS); UTF-8 request encoding in `web.xml` |
 | Error handling | `error-page` entries for 403 / 404 / 500 → `error.jsp` |
 | WAR deployment | `<packaging>war</packaging>` in `pom.xml` |
 

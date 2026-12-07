@@ -27,7 +27,7 @@
             </div>
         </div>
 
-        <c:if test="${not empty message}"><div class="alert alert-success">${message}</div></c:if>
+        <c:if test="${not empty message}"><div class="alert alert-success"><c:out value="${message}"/></div></c:if>
         <c:if test="${not empty error}"><div class="alert alert-error"><c:out value="${error}"/></div></c:if>
 
         <div class="card">
@@ -69,7 +69,7 @@
                     <div class="field">
                         <label for="date">Date</label>
                         <%-- today's date by default (set by the servlet) --%>
-                        <input class="input" id="date" type="date" name="date"
+                        <input class="input" id="date" type="date" name="date" min="${minDate}" max="${today}"
                                value="<c:out value='${not empty param.date ? param.date : today}'/>" required>
                     </div>
                     <div class="field">
@@ -97,7 +97,7 @@
                             <tbody>
                             <c:forEach var="a" items="${records}">
                                 <tr>
-                                    <td class="cell-muted">${a.date}</td>
+                                    <td class="cell-muted"><c:out value="${a.date}"/></td>
                                     <td class="cell-title"><c:out value="${a.username}"/></td>
                                     <td class="cell-muted"><c:out value="${a.course.name}"/></td>
                                     <td class="right">

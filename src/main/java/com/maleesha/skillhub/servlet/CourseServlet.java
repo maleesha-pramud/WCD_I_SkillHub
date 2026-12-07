@@ -4,6 +4,7 @@ import com.maleesha.skillhub.model.Course;
 import com.maleesha.skillhub.model.DataStore;
 import com.maleesha.skillhub.model.Enrolment;
 import com.maleesha.skillhub.model.User;
+import com.maleesha.skillhub.util.Validator;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -41,19 +42,14 @@ public class CourseServlet extends HttpServlet {
         DataStore store = (DataStore) getServletContext().getAttribute("store");
         User user = (User) request.getSession().getAttribute("user");
 
-        try {
-            int courseId = Integer.parseInt(request.getParameter("courseId"));
-            Course course = store.findCourse(courseId);
+        Course course = store.findCourse(Validator.toId(request.getParameter("courseId")));
 
-            if (course == null) {
-                request.setAttribute("error", "Course not found");
-            } else if (store.enrol(user.getUsername(), course)) {
-                request.setAttribute("message", "You enrolled in " + course.getName());
-            } else {
-                request.setAttribute("error", "You are already enrolled in this course");
-            }
-        } catch (NumberFormatException e) {
-            request.setAttribute("error", "Invalid course");
+        if (course == null) {
+            request.setAttribute("error", "Course not found");
+        } else if (store.enrol(user.getUsername(), course)) {
+            request.setAttribute("message", "You enrolled in " + course.getName());
+        } else {
+            request.setAttribute("error", "You are already enrolled in this course");
         }
 
         doGet(request, response);

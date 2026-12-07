@@ -27,8 +27,8 @@
             </div>
         </div>
 
-        <c:if test="${not empty message}"><div class="alert alert-success">${message}</div></c:if>
-        <c:if test="${not empty error}"><div class="alert alert-error">${error}</div></c:if>
+        <c:if test="${not empty message}"><div class="alert alert-success"><c:out value="${message}"/></div></c:if>
+        <c:if test="${not empty error}"><div class="alert alert-error"><c:out value="${error}"/></div></c:if>
 
         <%-- the same form is used to add a trainer and to edit one --%>
         <div class="card">
@@ -42,17 +42,17 @@
                     <input type="hidden" name="id" value="${editTrainer.id}">
                     <div class="field">
                         <label for="name">Full name</label>
-                        <input class="input" id="name" type="text" name="name" placeholder="e.g. Ms. Anne Perera"
+                        <input class="input" id="name" type="text" name="name" placeholder="e.g. Ms. Anne Perera" minlength="2" maxlength="60"
                                value="<c:out value='${editTrainer.name}'/>" required>
                     </div>
                     <div class="field">
                         <label for="email">Email</label>
-                        <input class="input" id="email" type="email" name="email" placeholder="e.g. anne@skillhub.lk"
+                        <input class="input" id="email" type="email" name="email" placeholder="e.g. anne@skillhub.lk" maxlength="100"
                                value="<c:out value='${editTrainer.email}'/>" required>
                     </div>
                     <div class="field">
                         <label for="specialisation">Specialisation</label>
-                        <input class="input" id="specialisation" type="text" name="specialisation" placeholder="e.g. Networking"
+                        <input class="input" id="specialisation" type="text" name="specialisation" placeholder="e.g. Networking" minlength="2" maxlength="60"
                                value="<c:out value='${editTrainer.specialisation}'/>" required>
                     </div>
                     <button class="btn btn-primary" type="submit">${empty editTrainer ? 'Add trainer' : 'Save changes'}</button>

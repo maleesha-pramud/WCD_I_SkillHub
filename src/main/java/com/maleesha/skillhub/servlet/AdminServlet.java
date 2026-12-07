@@ -1,6 +1,8 @@
 package com.maleesha.skillhub.servlet;
 
 import com.maleesha.skillhub.model.DataStore;
+import com.maleesha.skillhub.util.Validator;
+import com.maleesha.skillhub.model.User;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -30,9 +32,15 @@ public class AdminServlet extends HttpServlet {
 
         DataStore store = (DataStore) getServletContext().getAttribute("store");
         String action = request.getParameter("action");
+        String username = Validator.clean(request.getParameter("username"));
+        User student = store.findUser(username);
 
-        if ("deleteStudent".equals(action)) {
-            store.deleteStudent(request.getParameter("username"));
+        if (!"deleteStudent".equals(action)) {
+            request.setAttribute("error", "Unknown action");
+        } else if (student == null || student.isAdmin()) {
+            request.setAttribute("error", "Student not found");
+        } else {
+            store.deleteStudent(student.getUsername());
             request.setAttribute("message", "Student removed");
         }
 

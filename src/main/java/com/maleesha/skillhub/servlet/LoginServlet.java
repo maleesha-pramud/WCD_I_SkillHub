@@ -2,6 +2,7 @@ package com.maleesha.skillhub.servlet;
 
 import com.maleesha.skillhub.model.DataStore;
 import com.maleesha.skillhub.model.User;
+import com.maleesha.skillhub.util.Validator;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServlet;
@@ -36,12 +37,18 @@ public class LoginServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String username = request.getParameter("username");
+        String username = Validator.clean(request.getParameter("username"));
         String password = request.getParameter("password");
         boolean remember = request.getParameter("remember") != null;
 
         DataStore store = (DataStore) getServletContext().getAttribute("store");
-        User user = store.login(username, password);
+
+        // very long values are rejected straight away (no user has a 100+ character name or password)
+        User user = null;
+        if (!username.isEmpty() && username.length() <= 100
+                && password != null && !password.isEmpty() && password.length() <= 64) {
+            user = store.login(username, password);
+        }
 
         if (user == null) {
             request.setAttribute("error", "Invalid username / email or password");

@@ -29,7 +29,7 @@
             <h1>Sign in</h1>
             <p class="lead">Enter your account details to continue.</p>
 
-            <c:if test="${not empty error}"><div class="alert alert-error">${error}</div></c:if>
+            <c:if test="${not empty error}"><div class="alert alert-error"><c:out value="${error}"/></div></c:if>
             <c:if test="${param.logout == 'true'}"><div class="alert alert-success">You have been signed out.</div></c:if>
             <c:if test="${param.registered == 'true'}"><div class="alert alert-success">Account created. Please sign in.</div></c:if>
 
@@ -37,12 +37,12 @@
                 <div class="field">
                     <label for="username">Username or email</label>
                     <%-- pre-filled from the "rememberUser" cookie, if it exists --%>
-                    <input class="input" id="username" type="text" name="username" placeholder="e.g. student1 or kamal@gmail.com"
+                    <input class="input" id="username" type="text" name="username" placeholder="e.g. student1 or kamal@gmail.com" maxlength="100" autocomplete="username"
                            value="<c:out value='${cookie.rememberUser.value}'/>" required>
                 </div>
                 <div class="field">
                     <label for="password">Password</label>
-                    <input class="input" id="password" type="password" name="password" autofocus required>
+                    <input class="input" id="password" type="password" name="password" maxlength="64" autocomplete="current-password" autofocus required>
                 </div>
                 <label class="check">
                     <input type="checkbox" name="remember" ${not empty cookie.rememberUser ? 'checked' : ''}>

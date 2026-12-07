@@ -27,8 +27,8 @@
             </div>
         </div>
 
-        <c:if test="${not empty message}"><div class="alert alert-success">${message}</div></c:if>
-        <c:if test="${not empty error}"><div class="alert alert-error">${error}</div></c:if>
+        <c:if test="${not empty message}"><div class="alert alert-success"><c:out value="${message}"/></div></c:if>
+        <c:if test="${not empty error}"><div class="alert alert-error"><c:out value="${error}"/></div></c:if>
 
         <%-- the same form is used to add a course and to edit one --%>
         <div class="card">
@@ -47,7 +47,7 @@
                             <input type="hidden" name="id" value="${editCourse.id}">
                             <div class="field">
                                 <label for="name">Course name</label>
-                                <input class="input" id="name" type="text" name="name" placeholder="e.g. Cloud Computing"
+                                <input class="input" id="name" type="text" name="name" placeholder="e.g. Cloud Computing" minlength="2" maxlength="60"
                                        value="<c:out value='${editCourse.name}'/>" required>
                             </div>
                             <div class="field">
@@ -60,7 +60,9 @@
                             </div>
                             <div class="field">
                                 <label for="duration">Duration</label>
-                                <input class="input" id="duration" type="text" name="duration" placeholder="e.g. 2 Months"
+                                <input class="input" id="duration" type="text" name="duration" placeholder="e.g. 2 Months" maxlength="20"
+                                       pattern="[1-9][0-9]? ([Dd]ays?|[Ww]eeks?|[Mm]onths?|[Yy]ears?)"
+                                       title="A number and a unit, e.g. 3 Months, 6 Weeks or 10 Days"
                                        value="<c:out value='${editCourse.duration}'/>" required>
                             </div>
                             <button class="btn btn-primary" type="submit">${empty editCourse ? 'Add course' : 'Save changes'}</button>

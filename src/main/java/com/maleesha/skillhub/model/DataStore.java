@@ -41,6 +41,24 @@ public class DataStore {
         return null;
     }
 
+    public synchronized Trainer findTrainerByEmail(String email) {
+        for (Trainer t : trainers) {
+            if (t.getEmail().equalsIgnoreCase(email)) {
+                return t;
+            }
+        }
+        return null;
+    }
+
+    public synchronized Course findCourseByName(String name) {
+        for (Course c : courses) {
+            if (c.getName().equalsIgnoreCase(name)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
     /** The user can sign in with either the username or the email address. */
     public synchronized User login(String usernameOrEmail, String password) {
         if (usernameOrEmail == null) {
@@ -193,6 +211,17 @@ public class DataStore {
 
     public synchronized void addAttendance(Attendance attendance) {
         attendanceList.add(attendance);
+    }
+
+    /** True if attendance is already recorded for this student, course and date. */
+    public synchronized boolean hasAttendance(String username, int courseId, String date) {
+        for (Attendance a : attendanceList) {
+            if (a.getUsername().equals(username) && a.getCourse().getId() == courseId
+                    && a.getDate().equals(date)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public synchronized List<Attendance> getAttendance(String username) {

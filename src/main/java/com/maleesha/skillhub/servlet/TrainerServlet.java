@@ -1,6 +1,8 @@
 package com.maleesha.skillhub.servlet;
 
 import com.maleesha.skillhub.model.DataStore;
+import com.maleesha.skillhub.model.Trainer;
+import com.maleesha.skillhub.util.Validator;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -24,7 +26,7 @@ public class TrainerServlet extends HttpServlet {
 
         String edit = request.getParameter("edit");
         if (edit != null && request.getAttribute("editTrainer") == null) {
-            request.setAttribute("editTrainer", store.findTrainer(toInt(edit)));
+            request.setAttribute("editTrainer", store.findTrainer(Validator.toId(edit)));
         }
 
         request.setAttribute("trainers", store.getTrainers());
@@ -39,7 +41,20 @@ public class TrainerServlet extends HttpServlet {
 
         DataStore store = (DataStore) getServletContext().getAttribute("store");
         String action = request.getParameter("action");
-        int id = toInt(request.getParameter("id"));
+        int id = Validator.toId(request.getParameter("id"));
+
+        if (!"add".equals(action) && !"update".equals(action) && !"delete".equals(action)) {
+            request.setAttribute("error", "Unknown action");
+            doGet(request, response);
+            return;
+        }
+
+        // update and delete need an existing trainer
+        if (!"add".equals(action) && store.findTrainer(id) == null) {
+            request.setAttribute("error", "Trainer not found");
+            doGet(request, response);
+            return;
+        }
 
         if ("delete".equals(action)) {
             if (store.deleteTrainer(id)) {
@@ -52,43 +67,37 @@ public class TrainerServlet extends HttpServlet {
         }
 
         // add or update
-        String name = request.getParameter("name");
-        String email = request.getParameter("email");
-        String specialisation = request.getParameter("specialisation");
+        String name = Validator.clean(request.getParameter("name"));
+        String email = Validator.clean(request.getParameter("email")).toLowerCase();
+        String specialisation = Validator.clean(request.getParameter("specialisation"));
+        Trainer sameEmail = store.findTrainerByEmail(email);
 
-        if (isEmpty(name) || isEmpty(email) || isEmpty(specialisation)) {
-            request.setAttribute("error", "Please fill all trainer details");
-            keepEditing(request, store, action, id);
-        } else if (!email.contains("@")) {
-            request.setAttribute("error", "Please enter a valid email address");
-            keepEditing(request, store, action, id);
+        String error = null;
+        if (name.isEmpty() || email.isEmpty() || specialisation.isEmpty()) {
+            error = "Please fill all trainer details";
+        } else if (!Validator.isPersonName(name)) {
+            error = "Name can only contain letters, spaces, dots, apostrophes and dashes (2-60 characters)";
+        } else if (!Validator.isEmail(email)) {
+            error = "Please enter a valid email address";
+        } else if (!Validator.isTitle(specialisation)) {
+            error = "Specialisation must be 2-60 characters (letters, numbers and . , & / ( ) + # ' -)";
+        } else if (sameEmail != null && sameEmail.getId() != id) {
+            error = "Another trainer already uses this email";
+        }
+
+        if (error != null) {
+            request.setAttribute("error", error);
+            if ("update".equals(action)) {
+                request.setAttribute("editTrainer", store.findTrainer(id)); // stay in edit mode
+            }
         } else if ("update".equals(action)) {
-            store.updateTrainer(id, name.trim(), email.trim(), specialisation.trim());
+            store.updateTrainer(id, name, email, specialisation);
             request.setAttribute("message", "Trainer updated");
         } else {
-            store.addTrainer(name.trim(), email.trim(), specialisation.trim());
+            store.addTrainer(name, email, specialisation);
             request.setAttribute("message", "Trainer added successfully");
         }
 
         doGet(request, response);
-    }
-
-    /** If an update fails validation, keep the form in edit mode. */
-    private void keepEditing(HttpServletRequest request, DataStore store, String action, int id) {
-        if ("update".equals(action)) {
-            request.setAttribute("editTrainer", store.findTrainer(id));
-        }
-    }
-
-    private int toInt(String value) {
-        try {
-            return Integer.parseInt(value);
-        } catch (NumberFormatException e) {
-            return -1;
-        }
-    }
-
-    private boolean isEmpty(String value) {
-        return value == null || value.trim().isEmpty();
     }
 }

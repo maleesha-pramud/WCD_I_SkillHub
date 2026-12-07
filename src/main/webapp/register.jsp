@@ -29,24 +29,36 @@
             <h1>Create account</h1>
             <p class="lead">It only takes a minute.</p>
 
-            <c:if test="${not empty error}"><div class="alert alert-error">${error}</div></c:if>
+            <c:if test="${not empty error}"><div class="alert alert-error"><c:out value="${error}"/></div></c:if>
 
             <form action="${ctx}/register" method="post">
                 <div class="field">
                     <label for="fullName">Full name</label>
-                    <input class="input" id="fullName" type="text" name="fullName" value="<c:out value='${param.fullName}'/>" required>
+                    <input class="input" id="fullName" type="text" name="fullName" value="<c:out value='${param.fullName}'/>"
+                           minlength="2" maxlength="60" autocomplete="name" required>
                 </div>
                 <div class="field">
                     <label for="username">Username</label>
-                    <input class="input" id="username" type="text" name="username" value="<c:out value='${param.username}'/>" required>
+                    <input class="input" id="username" type="text" name="username" value="<c:out value='${param.username}'/>"
+                           minlength="3" maxlength="20" pattern="[A-Za-z0-9._\-]{3,20}" autocomplete="username"
+                           title="3-20 characters: letters, numbers, dot, underscore or dash" required>
+                    <small class="hint">3-20 characters: letters, numbers, . _ -</small>
                 </div>
                 <div class="field">
                     <label for="email">Email</label>
-                    <input class="input" id="email" type="email" name="email" placeholder="you@example.com" value="<c:out value='${param.email}'/>" required>
+                    <input class="input" id="email" type="email" name="email" placeholder="you@example.com" value="<c:out value='${param.email}'/>"
+                           maxlength="100" autocomplete="email" required>
                 </div>
                 <div class="field">
                     <label for="password">Password</label>
-                    <input class="input" id="password" type="password" name="password" minlength="4" required>
+                    <input class="input" id="password" type="password" name="password" minlength="6" maxlength="64"
+                           autocomplete="new-password" required>
+                    <small class="hint">At least 6 characters, with a letter and a number</small>
+                </div>
+                <div class="field">
+                    <label for="confirmPassword">Confirm password</label>
+                    <input class="input" id="confirmPassword" type="password" name="confirmPassword" minlength="6" maxlength="64"
+                           autocomplete="new-password" required>
                 </div>
                 <button class="btn btn-primary btn-block" type="submit">Create account</button>
             </form>

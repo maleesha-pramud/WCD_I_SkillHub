@@ -89,7 +89,7 @@
                             <tbody>
                             <c:forEach var="a" items="${attendance}">
                                 <tr>
-                                    <td class="cell-muted">${a.date}</td>
+                                    <td class="cell-muted"><c:out value="${a.date}"/></td>
                                     <td class="cell-title"><c:out value="${a.course.name}"/></td>
                                     <td class="right">
                                         <span class="badge ${a.present ? 'badge-success' : 'badge-danger'}">${a.present ? 'Present' : 'Absent'}</span>
