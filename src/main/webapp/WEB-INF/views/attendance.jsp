@@ -32,27 +32,43 @@
             <div class="card-header"><h2>Mark attendance</h2></div>
             <div class="card-body">
                 <form action="${ctx}/admin/attendance" method="post" class="form-grid">
+                    <%-- 1. choose the course: the page reloads (GET ?courseId=..) and the
+                         servlet sends back only the students enrolled in that course --%>
                     <div class="field">
-                        <label for="username">Student</label>
-                        <select class="input" id="username" name="username" required>
-                            <option value="">Select student</option>
-                            <c:forEach var="s" items="${students}">
-                                <option value="<c:out value='${s.username}'/>"><c:out value="${s.fullName}"/></option>
+                        <label for="courseId">Course</label>
+                        <select class="input" id="courseId" name="courseId" required
+                                onchange="location.href='${ctx}/admin/attendance?courseId=' + this.value">
+                            <option value="">Select course</option>
+                            <c:forEach var="course" items="${courses}">
+                                <option value="${course.id}" ${selectedCourse.id == course.id ? 'selected' : ''}><c:out value="${course.name}"/></option>
                             </c:forEach>
                         </select>
                     </div>
+                    <%-- 2. choose a student enrolled in that course --%>
                     <div class="field">
-                        <label for="courseId">Course</label>
-                        <select class="input" id="courseId" name="courseId" required>
-                            <option value="">Select course</option>
-                            <c:forEach var="course" items="${courses}">
-                                <option value="${course.id}"><c:out value="${course.name}"/></option>
-                            </c:forEach>
+                        <label for="username">Student</label>
+                        <select class="input" id="username" name="username" required ${empty selectedCourse ? 'disabled' : ''}>
+                            <c:choose>
+                                <c:when test="${empty selectedCourse}">
+                                    <option value="">Select a course first</option>
+                                </c:when>
+                                <c:when test="${empty students}">
+                                    <option value="">No students enrolled</option>
+                                </c:when>
+                                <c:otherwise>
+                                    <option value="">Select student</option>
+                                    <c:forEach var="s" items="${students}">
+                                        <option value="<c:out value='${s.username}'/>"><c:out value="${s.fullName}"/></option>
+                                    </c:forEach>
+                                </c:otherwise>
+                            </c:choose>
                         </select>
                     </div>
                     <div class="field">
                         <label for="date">Date</label>
-                        <input class="input" id="date" type="date" name="date" required>
+                        <%-- today's date by default (set by the servlet) --%>
+                        <input class="input" id="date" type="date" name="date"
+                               value="<c:out value='${not empty param.date ? param.date : today}'/>" required>
                     </div>
                     <div class="field">
                         <label for="present">Status</label>
@@ -61,7 +77,7 @@
                             <option value="false">Absent</option>
                         </select>
                     </div>
-                    <button class="btn btn-primary" type="submit">Save record</button>
+                    <button class="btn btn-primary" type="submit" ${empty students ? 'disabled' : ''}>Save record</button>
                 </form>
             </div>
         </div>

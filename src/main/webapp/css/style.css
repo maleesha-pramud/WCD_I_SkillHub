@@ -886,3 +886,15 @@ th.right {
 /* course badges inside the trainers table */
 td .badge + .badge { margin-left: 4px; }
 .course-meta small { color: var(--muted, #6b7280); }
+
+/* disabled fields and buttons (e.g. attendance form before a course is chosen) */
+.input:disabled {
+    background: var(--bg, #f8fafc);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
