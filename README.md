@@ -1,0 +1,90 @@
+# SkillHub Training Portal
+
+A simple Java EE web application for **SkillHub Training Academy** (HF2J – Web Component Development I).
+Built with Servlets, JSP and JSTL, running on **Apache Tomcat 10.1** (Jakarta EE 10, Java 17).
+No database is used – all data is kept in memory using Java EE scopes.
+
+## Login accounts (sample data)
+
+| Role    | Username   | Password   |
+|---------|------------|------------|
+| Admin   | `admin`    | `admin123` |
+| Student | `student1` | `1234`     |
+| Student | `student2` | `1234`     |
+
+New students can also register from the Register page.
+
+## Features
+
+- **Student**: register, login, view courses, enrol in a course, view own courses and attendance, logout
+- **Admin**: login, add courses, view / remove students, mark attendance, see number of active sessions, logout
+
+## Run from IntelliJ (quick start)
+
+1. Open the project in IntelliJ and let Maven load the dependencies.
+2. Build once so the classes are compiled: Maven panel → Lifecycle → `compile` (or Build → Build Project).
+3. Open `src/main/java/com/maleesha/skillhub/Main.java` and click the green ▶ Run button.
+4. Open <http://localhost:8080/SkillHub/>.
+
+`Main` starts an embedded Tomcat 10.1 using `src/main/webapp` and `target/classes`.
+The working directory of the run configuration must be the project folder (IntelliJ's default).
+
+## Build and deploy (WAR)
+
+1. Build the WAR file (IntelliJ: Maven panel → Lifecycle → `package`, or from a terminal):
+   ```
+   mvn clean package
+   ```
+   This creates `target/SkillHub.war`.
+2. Copy `SkillHub.war` into the `webapps` folder of Tomcat 10.1.
+3. Start Tomcat (`bin/startup.bat`) and open <http://localhost:8080/SkillHub/>.
+
+## Project structure
+
+```
+src/main/java/com/maleesha/skillhub
+├── model      User, Course, Enrolment, Attendance, DataStore (in-memory data)
+├── listener   AppContextListener (loads sample data), SessionListener (counts sessions)
+├── filter     AuthFilter (authentication + role authorisation)
+└── servlet    Login, Logout, Register, StudentDashboard, Course, Admin, Attendance
+src/main/webapp
+├── index.jsp, login.jsp, register.jsp, error.jsp   (public pages)
+├── css/style.css
+└── WEB-INF
+    ├── web.xml                                      (deployment descriptor)
+    └── views  header.jsp, student-dashboard.jsp, courses.jsp,
+               admin-dashboard.jsp, attendance.jsp   (only reachable through servlets)
+```
+
+## Where each requirement is implemented
+
+| Requirement | Where |
+|---|---|
+| 7 Servlets (min 5) | `servlet` package, all mapped in `web.xml` |
+| 9 JSP pages (min 6) | `webapp` and `WEB-INF/views` |
+| Login / Logout | `LoginServlet`, `LogoutServlet` (`session.invalidate()`) |
+| Session management | `user` stored in `HttpSession`, 30 min timeout, http-only cookie (`web.xml`) |
+| Session tracking | `SessionListener` counts active sessions, shown on admin dashboard |
+| RequestDispatcher | every servlet forwards to its JSP with `getRequestDispatcher().forward()` |
+| ServletContext | `DataStore` and `academyName` (context-param) kept in application scope |
+| Listeners | `AppContextListener` (ServletContextListener), `SessionListener` (HttpSessionListener) |
+| Filter | `AuthFilter` on `/student/*` and `/admin/*` |
+| Authentication | `AuthFilter` redirects to login if there is no user in session |
+| Authorisation | `AuthFilter` returns 403 if a student opens `/admin/*` or admin opens `/student/*` |
+| Attribute scopes | application (`store`, `activeUsers`), session (`user`), request (lists, messages) |
+| Error handling | `error-page` entries for 403 / 404 / 500 → `error.jsp` |
+| WAR deployment | `<packaging>war</packaging>` in `pom.xml` |
+
+## Assumptions
+
+- No database: data is stored in memory, so it resets when Tomcat restarts.
+- Passwords are stored in plain text because this is a demo; a real system would hash them.
+- Only one admin account, created at startup.
+- Trainers are stored as a name on each course (no trainer login).
+- Attendance can only be marked for a student who is enrolled in that course.
+
+## Future improvements
+
+- Use a database (MySQL) with a DAO layer.
+- Hash passwords (e.g. BCrypt) and use HTTPS.
+- Add trainer accounts, course edit/delete, and reports.
