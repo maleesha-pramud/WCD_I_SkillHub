@@ -60,8 +60,12 @@
                         <input class="input" id="name" type="text" name="name" placeholder="e.g. Cloud Computing" required>
                     </div>
                     <div class="field">
-                        <label for="trainer">Trainer</label>
-                        <input class="input" id="trainer" type="text" name="trainer" placeholder="e.g. Mr. Perera" required>
+                        <label for="trainerId">Trainer</label>
+                        <select class="input" id="trainerId" name="trainerId" required>
+                            <c:forEach var="t" items="${trainers}">
+                                <option value="${t.id}"><c:out value="${t.name}"/></option>
+                            </c:forEach>
+                        </select>
                     </div>
                     <div class="field">
                         <label for="duration">Duration</label>
@@ -82,7 +86,7 @@
                         <tr>
                             <td class="cell-muted">#${course.id}</td>
                             <td class="cell-title"><c:out value="${course.name}"/></td>
-                            <td class="cell-muted"><c:out value="${course.trainer}"/></td>
+                            <td class="cell-muted"><c:out value="${course.trainer.name}"/></td>
                             <td class="cell-muted"><c:out value="${course.duration}"/></td>
                         </tr>
                     </c:forEach>

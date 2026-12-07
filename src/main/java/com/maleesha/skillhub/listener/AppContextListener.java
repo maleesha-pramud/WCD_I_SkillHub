@@ -24,10 +24,15 @@ public class AppContextListener implements ServletContextListener {
         store.addUser(new User("student1", "1234", "Kamal Perera", "STUDENT"));
         store.addUser(new User("student2", "1234", "Nimali Silva", "STUDENT"));
 
-        // sample courses
-        store.addCourse("Java Programming", "Mr. Saman Kumara", "3 Months");
-        store.addCourse("Web Design", "Ms. Dilini Fernando", "2 Months");
-        store.addCourse("Business Communication", "Mr. Ruwan Jayasinghe", "1 Month");
+        // sample trainers
+        store.addTrainer("Mr. Saman Kumara", "saman@skillhub.lk", "Software Development");
+        store.addTrainer("Ms. Dilini Fernando", "dilini@skillhub.lk", "UI / UX Design");
+        store.addTrainer("Mr. Ruwan Jayasinghe", "ruwan@skillhub.lk", "Business & Soft Skills");
+
+        // sample courses (each course has a trainer)
+        store.addCourse("Java Programming", store.findTrainer(1), "3 Months");
+        store.addCourse("Web Design", store.findTrainer(2), "2 Months");
+        store.addCourse("Business Communication", store.findTrainer(3), "1 Month");
 
         // sample enrolment + attendance
         store.enrol("student1", store.findCourse(1));

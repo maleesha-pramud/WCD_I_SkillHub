@@ -4,10 +4,10 @@ public class Course {
 
     private int id;
     private String name;
-    private String trainer;
+    private Trainer trainer;
     private String duration;
 
-    public Course(int id, String name, String trainer, String duration) {
+    public Course(int id, String name, Trainer trainer, String duration) {
         this.id = id;
         this.name = name;
         this.trainer = trainer;
@@ -22,7 +22,7 @@ public class Course {
         return name;
     }
 
-    public String getTrainer() {
+    public Trainer getTrainer() {
         return trainer;
     }
 

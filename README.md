@@ -16,8 +16,8 @@ New students can also register from the Register page.
 
 ## Features
 
-- **Student**: register, login, view courses, enrol in a course, view own courses and attendance, logout
-- **Admin**: login, add courses, view / remove students, mark attendance, see number of active sessions, logout
+- **Student**: register, login, view courses with their trainer, enrol in a course, view own courses and attendance, logout
+- **Admin**: login, add trainers, add courses (and pick their trainer), view / remove students, mark attendance, see number of active sessions, logout
 
 ## Run from IntelliJ (quick start)
 
@@ -43,25 +43,26 @@ The working directory of the run configuration must be the project folder (Intel
 
 ```
 src/main/java/com/maleesha/skillhub
-├── model      User, Course, Enrolment, Attendance, DataStore (in-memory data)
+├── model      User, Trainer, Course, Enrolment, Attendance, DataStore (in-memory data)
 ├── listener   AppContextListener (loads sample data), SessionListener (counts sessions)
 ├── filter     AuthFilter (authentication + role authorisation)
-└── servlet    Login, Logout, Register, StudentDashboard, Course, Admin, Attendance
+└── servlet    Login, Logout, Register, StudentDashboard, Course, Admin, Attendance, Trainer
 src/main/webapp
 ├── index.jsp, login.jsp, register.jsp, error.jsp   (public pages)
 ├── css/style.css
 └── WEB-INF
     ├── web.xml                                      (deployment descriptor)
     └── views  header.jsp, student-dashboard.jsp, courses.jsp,
-               admin-dashboard.jsp, attendance.jsp   (only reachable through servlets)
+               admin-dashboard.jsp, attendance.jsp,
+               trainers.jsp                          (only reachable through servlets)
 ```
 
 ## Where each requirement is implemented
 
 | Requirement | Where |
 |---|---|
-| 7 Servlets (min 5) | `servlet` package, all mapped in `web.xml` |
-| 9 JSP pages (min 6) | `webapp` and `WEB-INF/views` |
+| 8 Servlets (min 5) | `servlet` package, all mapped in `web.xml` |
+| 10 JSP pages (min 6) | `webapp` and `WEB-INF/views` |
 | Login / Logout | `LoginServlet`, `LogoutServlet` (`session.invalidate()`) |
 | Session management | `user` stored in `HttpSession`, 30 min timeout, http-only cookie (`web.xml`) |
 | Session tracking | session cookie (`JSESSIONID`), "remember me" cookie (`rememberUser`), hidden form fields, `encodeRedirectURL()` in `LoginServlet`, `SessionListener` counts active sessions |
@@ -82,11 +83,11 @@ src/main/webapp
 - No database: data is stored in memory, so it resets when Tomcat restarts.
 - Passwords are stored in plain text because this is a demo; a real system would hash them.
 - Only one admin account, created at startup.
-- Trainers are stored as a name on each course (no trainer login).
+- Trainers are managed by the admin (name, email, specialisation); each course has one trainer. Trainers do not log in.
 - Attendance can only be marked for a student who is enrolled in that course.
 
 ## Future improvements
 
 - Use a database (MySQL) with a DAO layer.
 - Hash passwords (e.g. BCrypt) and use HTTPS.
-- Add trainer accounts, course edit/delete, and reports.
+- Add trainer logins, course edit/delete, and reports.

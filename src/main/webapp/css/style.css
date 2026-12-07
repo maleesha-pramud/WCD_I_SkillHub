@@ -856,3 +856,7 @@ th.right {
         align-items: flex-start;
     }
 }
+
+/* course badges inside the trainers table */
+td .badge + .badge { margin-left: 4px; }
+.course-meta small { color: var(--muted, #6b7280); }

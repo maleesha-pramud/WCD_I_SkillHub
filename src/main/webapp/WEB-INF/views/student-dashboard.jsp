@@ -62,7 +62,7 @@
                             <c:forEach var="e" items="${enrolments}">
                                 <tr>
                                     <td class="cell-title"><c:out value="${e.course.name}"/></td>
-                                    <td class="cell-muted"><c:out value="${e.course.trainer}"/></td>
+                                    <td class="cell-muted"><c:out value="${e.course.trainer.name}"/></td>
                                     <td class="cell-muted"><c:out value="${e.course.duration}"/></td>
                                     <td class="right"><span class="badge badge-primary">Enrolled</span></td>
                                 </tr>

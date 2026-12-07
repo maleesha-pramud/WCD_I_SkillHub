@@ -10,9 +10,11 @@ import java.util.List;
 public class DataStore {
 
     private final List<User> users = new ArrayList<>();
+    private final List<Trainer> trainers = new ArrayList<>();
     private final List<Course> courses = new ArrayList<>();
     private final List<Enrolment> enrolments = new ArrayList<>();
     private final List<Attendance> attendanceList = new ArrayList<>();
+    private int nextTrainerId = 1;
     private int nextCourseId = 1;
 
     // ---------- users ----------
@@ -54,9 +56,28 @@ public class DataStore {
         attendanceList.removeIf(a -> a.getUsername().equals(username));
     }
 
+    // ---------- trainers ----------
+
+    public synchronized void addTrainer(String name, String email, String specialisation) {
+        trainers.add(new Trainer(nextTrainerId++, name, email, specialisation));
+    }
+
+    public synchronized Trainer findTrainer(int id) {
+        for (Trainer t : trainers) {
+            if (t.getId() == id) {
+                return t;
+            }
+        }
+        return null;
+    }
+
+    public synchronized List<Trainer> getTrainers() {
+        return new ArrayList<>(trainers);
+    }
+
     // ---------- courses ----------
 
-    public synchronized void addCourse(String name, String trainer, String duration) {
+    public synchronized void addCourse(String name, Trainer trainer, String duration) {
         courses.add(new Course(nextCourseId++, name, trainer, duration));
     }
 

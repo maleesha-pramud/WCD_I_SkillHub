@@ -108,6 +108,15 @@
         <url-pattern>/admin/attendance</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>TrainerServlet</servlet-name>
+        <servlet-class>com.maleesha.skillhub.servlet.TrainerServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TrainerServlet</servlet-name>
+        <url-pattern>/admin/trainers</url-pattern>
+    </servlet-mapping>
+
     <!-- Session configuration -->
     <session-config>
         <session-timeout>30</session-timeout>
