@@ -56,6 +56,7 @@ src/main/webapp
 ├── index.jsp, login.jsp, register.jsp, error.jsp   (public pages)
 ├── css/style.css
 ├── js/app.js                                       (dialogs, toasts, password toggle)
+├── img/logo.svg                                    (logo, also used as the favicon)
 └── WEB-INF
     ├── web.xml                                      (deployment descriptor)
     └── views  header.jsp, student-dashboard.jsp, courses.jsp,
