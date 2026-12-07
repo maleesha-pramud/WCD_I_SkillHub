@@ -38,6 +38,16 @@
     <servlet>
         <servlet-name>LoginServlet</servlet-name>
         <servlet-class>com.maleesha.skillhub.servlet.LoginServlet</servlet-class>
+        <!-- servlet-specific settings, read with ServletConfig in LoginServlet.init() -->
+        <init-param>
+            <param-name>sessionTimeoutMinutes</param-name>
+            <param-value>30</param-value>
+        </init-param>
+        <init-param>
+            <param-name>rememberMeDays</param-name>
+            <param-value>7</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
     </servlet>
     <servlet-mapping>
         <servlet-name>LoginServlet</servlet-name>
@@ -106,6 +116,29 @@
         </cookie-config>
         <tracking-mode>COOKIE</tracking-mode>
     </session-config>
+
+    <!-- Declarative security: the app only uses GET and POST,
+         so every other HTTP method (PUT, DELETE, TRACE, ...) is blocked with 403 -->
+    <security-constraint>
+        <display-name>Allow only GET and POST</display-name>
+        <web-resource-collection>
+            <web-resource-name>All pages</web-resource-name>
+            <url-pattern>/*</url-pattern>
+            <http-method-omission>GET</http-method-omission>
+            <http-method-omission>POST</http-method-omission>
+        </web-resource-collection>
+        <auth-constraint/> <!-- empty = nobody is allowed -->
+    </security-constraint>
+    <security-constraint>
+        <display-name>GET and POST are open (login is checked by AuthFilter)</display-name>
+        <web-resource-collection>
+            <web-resource-name>All pages</web-resource-name>
+            <url-pattern>/*</url-pattern>
+            <http-method>GET</http-method>
+            <http-method>POST</http-method>
+        </web-resource-collection>
+        <!-- no auth-constraint = everyone is allowed -->
+    </security-constraint>
 
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>

@@ -64,14 +64,16 @@ src/main/webapp
 | 9 JSP pages (min 6) | `webapp` and `WEB-INF/views` |
 | Login / Logout | `LoginServlet`, `LogoutServlet` (`session.invalidate()`) |
 | Session management | `user` stored in `HttpSession`, 30 min timeout, http-only cookie (`web.xml`) |
-| Session tracking | `SessionListener` counts active sessions, shown on admin dashboard |
+| Session tracking | session cookie (`JSESSIONID`), "remember me" cookie (`rememberUser`), hidden form fields, `encodeRedirectURL()` in `LoginServlet`, `SessionListener` counts active sessions |
 | RequestDispatcher | every servlet forwards to its JSP with `getRequestDispatcher().forward()` |
 | ServletContext | `DataStore` and `academyName` (context-param) kept in application scope |
+| ServletConfig | `LoginServlet` reads its `init-param`s (`sessionTimeoutMinutes`, `rememberMeDays`) in `init()` |
 | Listeners | `AppContextListener` (ServletContextListener), `SessionListener` (HttpSessionListener) |
 | Filter | `AuthFilter` on `/student/*` and `/admin/*` |
 | Authentication | `AuthFilter` redirects to login if there is no user in session |
 | Authorisation | `AuthFilter` returns 403 if a student opens `/admin/*` or admin opens `/student/*` |
-| Attribute scopes | application (`store`, `activeUsers`), session (`user`), request (lists, messages) |
+| Security configuration | `security-constraint` in `web.xml` blocks every HTTP method except GET and POST; http-only cookies; JSPs hidden in `WEB-INF` |
+| Attribute scopes | application (`store`, `activeUsers`), session (`user`), request (lists, messages), page (`ctx` in JSPs) |
 | Error handling | `error-page` entries for 403 / 404 / 500 → `error.jsp` |
 | WAR deployment | `<packaging>war</packaging>` in `pom.xml` |
 

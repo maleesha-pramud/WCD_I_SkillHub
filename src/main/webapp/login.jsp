@@ -34,12 +34,18 @@
             <form action="${ctx}/login" method="post">
                 <div class="field">
                     <label for="username">Username</label>
-                    <input class="input" id="username" type="text" name="username" autofocus required>
+                    <%-- pre-filled from the "rememberUser" cookie, if it exists --%>
+                    <input class="input" id="username" type="text" name="username"
+                           value="<c:out value='${cookie.rememberUser.value}'/>" required>
                 </div>
                 <div class="field">
                     <label for="password">Password</label>
-                    <input class="input" id="password" type="password" name="password" required>
+                    <input class="input" id="password" type="password" name="password" autofocus required>
                 </div>
+                <label class="check">
+                    <input type="checkbox" name="remember" ${not empty cookie.rememberUser ? 'checked' : ''}>
+                    Remember my username
+                </label>
                 <button class="btn btn-primary btn-block" type="submit">Sign in</button>
             </form>
 

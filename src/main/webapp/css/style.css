@@ -143,6 +143,22 @@ h1, h2, h3 {
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
 }
 
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -4px 0 18px;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+}
+
 .form-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
