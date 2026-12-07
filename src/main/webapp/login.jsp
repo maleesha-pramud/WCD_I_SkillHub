@@ -1,32 +1,55 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login - SkillHub</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in - SkillHub</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
-<jsp:include page="/WEB-INF/views/header.jsp"/>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
 
-<div class="container small">
-    <h2>Login</h2>
+<div class="auth">
+    <aside class="auth-side">
+        <a class="brand" href="${ctx}/"><span class="brand-mark">S</span>SkillHub</a>
+        <div>
+            <h2>Welcome back to your learning portal.</h2>
+            <p>Check your courses, enrolments and attendance in one place.</p>
+        </div>
+        <small>&copy; 2026 ${applicationScope.academyName}</small>
+    </aside>
 
-    <c:if test="${not empty error}"><p class="error">${error}</p></c:if>
-    <c:if test="${param.logout == 'true'}"><p class="success">You have logged out.</p></c:if>
-    <c:if test="${param.registered == 'true'}"><p class="success">Registration successful. Please login.</p></c:if>
+    <main class="auth-main">
+        <div class="auth-card">
+            <h1>Sign in</h1>
+            <p class="lead">Enter your account details to continue.</p>
 
-    <form action="${pageContext.request.contextPath}/login" method="post">
-        <label>Username</label>
-        <input type="text" name="username" required>
+            <c:if test="${not empty error}"><div class="alert alert-error">${error}</div></c:if>
+            <c:if test="${param.logout == 'true'}"><div class="alert alert-success">You have been signed out.</div></c:if>
+            <c:if test="${param.registered == 'true'}"><div class="alert alert-success">Account created. Please sign in.</div></c:if>
 
-        <label>Password</label>
-        <input type="password" name="password" required>
+            <form action="${ctx}/login" method="post">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input class="input" id="username" type="text" name="username" autofocus required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input class="input" id="password" type="password" name="password" required>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+            </form>
 
-        <button type="submit">Login</button>
-    </form>
+            <p class="switch">New student? <a href="${ctx}/register">Create an account</a></p>
 
-    <p>No account? <a href="${pageContext.request.contextPath}/register">Register here</a></p>
+            <div class="demo">
+                Demo accounts &mdash; Admin: <code>admin / admin123</code> &middot; Student: <code>student1 / 1234</code>
+            </div>
+        </div>
+    </main>
 </div>
 </body>
 </html>

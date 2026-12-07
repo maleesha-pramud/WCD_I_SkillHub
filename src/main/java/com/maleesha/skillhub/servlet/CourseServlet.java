@@ -2,6 +2,7 @@ package com.maleesha.skillhub.servlet;
 
 import com.maleesha.skillhub.model.Course;
 import com.maleesha.skillhub.model.DataStore;
+import com.maleesha.skillhub.model.Enrolment;
 import com.maleesha.skillhub.model.User;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
@@ -9,6 +10,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
 
 public class CourseServlet extends HttpServlet {
 
@@ -20,7 +23,13 @@ public class CourseServlet extends HttpServlet {
         User user = (User) request.getSession().getAttribute("user");
 
         request.setAttribute("courses", store.getCourses());
-        request.setAttribute("enrolments", store.getEnrolments(user.getUsername()));
+
+        // ids of the courses this student already joined (to show "Enrolled" on the page)
+        Set<Integer> enrolledIds = new HashSet<>();
+        for (Enrolment e : store.getEnrolments(user.getUsername())) {
+            enrolledIds.add(e.getCourse().getId());
+        }
+        request.setAttribute("enrolledIds", enrolledIds);
 
         request.getRequestDispatcher("/WEB-INF/views/courses.jsp").forward(request, response);
     }

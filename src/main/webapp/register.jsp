@@ -1,33 +1,53 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Register - SkillHub</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account - SkillHub</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
-<jsp:include page="/WEB-INF/views/header.jsp"/>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
 
-<div class="container small">
-    <h2>Student Registration</h2>
+<div class="auth">
+    <aside class="auth-side">
+        <a class="brand" href="${ctx}/"><span class="brand-mark">S</span>SkillHub</a>
+        <div>
+            <h2>Start learning with SkillHub today.</h2>
+            <p>Create your student account to browse programmes and enrol online.</p>
+        </div>
+        <small>&copy; 2026 ${applicationScope.academyName}</small>
+    </aside>
 
-    <c:if test="${not empty error}"><p class="error">${error}</p></c:if>
+    <main class="auth-main">
+        <div class="auth-card">
+            <h1>Create account</h1>
+            <p class="lead">It only takes a minute.</p>
 
-    <form action="${pageContext.request.contextPath}/register" method="post">
-        <label>Full Name</label>
-        <input type="text" name="fullName" value="<c:out value='${param.fullName}'/>" required>
+            <c:if test="${not empty error}"><div class="alert alert-error">${error}</div></c:if>
 
-        <label>Username</label>
-        <input type="text" name="username" value="<c:out value='${param.username}'/>" required>
+            <form action="${ctx}/register" method="post">
+                <div class="field">
+                    <label for="fullName">Full name</label>
+                    <input class="input" id="fullName" type="text" name="fullName" value="<c:out value='${param.fullName}'/>" required>
+                </div>
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input class="input" id="username" type="text" name="username" value="<c:out value='${param.username}'/>" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input class="input" id="password" type="password" name="password" minlength="4" required>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit">Create account</button>
+            </form>
 
-        <label>Password</label>
-        <input type="password" name="password" required>
-
-        <button type="submit">Register</button>
-    </form>
-
-    <p>Already registered? <a href="${pageContext.request.contextPath}/login">Login</a></p>
+            <p class="switch">Already have an account? <a href="${ctx}/login">Sign in</a></p>
+        </div>
+    </main>
 </div>
 </body>
 </html>

@@ -18,7 +18,7 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
         Tomcat tomcat = new Tomcat();
-        tomcat.setPort(8080);
+        tomcat.setPort(Integer.getInteger("port", 8080)); // default 8080, change with -Dport=xxxx
         tomcat.setBaseDir(new File("target/tomcat").getAbsolutePath());
         tomcat.getConnector(); // creates the default HTTP connector
 
@@ -33,7 +33,7 @@ public class Main {
         context.setResources(resources);
 
         tomcat.start();
-        System.out.println("SkillHub is running at http://localhost:8080/SkillHub/");
+        System.out.println("SkillHub is running at http://localhost:" + tomcat.getConnector().getPort() + "/SkillHub/");
         tomcat.getServer().await();
     }
 }

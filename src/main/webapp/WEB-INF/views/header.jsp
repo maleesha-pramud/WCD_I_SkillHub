@@ -1,21 +1,50 @@
+<%-- Sidebar navigation, included in every logged-in page with jsp:include --%>
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<div class="header">
-    <span class="logo">${applicationScope.academyName}</span>
-    <c:if test="${not empty sessionScope.user}">
-        <span class="nav">
-            <c:choose>
-                <c:when test="${sessionScope.user.admin}">
-                    <a href="${pageContext.request.contextPath}/admin/dashboard">Dashboard</a>
-                    <a href="${pageContext.request.contextPath}/admin/attendance">Attendance</a>
-                </c:when>
-                <c:otherwise>
-                    <a href="${pageContext.request.contextPath}/student/dashboard">Dashboard</a>
-                    <a href="${pageContext.request.contextPath}/student/courses">Courses</a>
-                </c:otherwise>
-            </c:choose>
-            | Hi, <c:out value="${sessionScope.user.fullName}"/>
-            <a href="${pageContext.request.contextPath}/logout">Logout</a>
-        </span>
-    </c:if>
-</div>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="user" value="${sessionScope.user}"/>
+
+<aside class="sidebar">
+    <a class="brand" href="${ctx}/"><span class="brand-mark">S</span>SkillHub</a>
+
+    <p class="nav-label">Menu</p>
+    <nav class="nav">
+        <c:choose>
+            <c:when test="${user.admin}">
+                <a class="nav-link ${param.active == 'dashboard' ? 'active' : ''}" href="${ctx}/admin/dashboard">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    Dashboard
+                </a>
+                <a class="nav-link ${param.active == 'attendance' ? 'active' : ''}" href="${ctx}/admin/attendance">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    Attendance
+                </a>
+            </c:when>
+            <c:otherwise>
+                <a class="nav-link ${param.active == 'dashboard' ? 'active' : ''}" href="${ctx}/student/dashboard">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    Dashboard
+                </a>
+                <a class="nav-link ${param.active == 'courses' ? 'active' : ''}" href="${ctx}/student/courses">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>
+                    Courses
+                </a>
+            </c:otherwise>
+        </c:choose>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="user">
+            <span class="avatar">${fn:toUpperCase(fn:substring(user.fullName, 0, 1))}</span>
+            <div>
+                <strong><c:out value="${user.fullName}"/></strong>
+                <small>${user.admin ? 'Administrator' : 'Student'}</small>
+            </div>
+        </div>
+        <a class="nav-link" href="${ctx}/logout">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+            Sign out
+        </a>
+    </div>
+</aside>
